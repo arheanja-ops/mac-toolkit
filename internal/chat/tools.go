@@ -13,6 +13,7 @@ import (
 	"github.com/arheanja-ops/mac-toolkit/internal/cleaner"
 	"github.com/arheanja-ops/mac-toolkit/internal/core"
 	"github.com/arheanja-ops/mac-toolkit/internal/monitor"
+	"github.com/arheanja-ops/mac-toolkit/internal/reporter"
 	"github.com/arheanja-ops/mac-toolkit/internal/watch"
 )
 
@@ -29,6 +30,13 @@ type Deps struct {
 	Home                                             string
 	// Cleaner deletes the approved safe items (blacklist enforced inside).
 	Cleaner func() Cleaner
+	// AuditDir overrides the audit folder of a chat cleanup (tests); empty =
+	// a new cleanup_<date> folder under the reports folder.
+	AuditDir string
+	// SaveReport, Open and Export are the report actions.
+	SaveReport func([]core.AnalysisResult) (reporter.Saved, error)
+	Open       func(runDir string, share bool) (string, error)
+	Export     func(runDir, dest string, share bool) (string, []string, error)
 }
 
 // Cleaner is the part of cleaner.GenericCleaner the chat uses.
@@ -66,7 +74,24 @@ func DefaultDeps(engine *watch.Engine) Deps {
 		Now:       time.Now,
 		Home:      home,
 		Cleaner:   func() Cleaner { return cleaner.NewGenericCleaner(false, true) },
+		SaveReport: func(results []core.AnalysisResult) (reporter.Saved, error) {
+			return reporter.SaveReport(localReport(results, home))
+		},
+		Open:   reporter.OpenReport,
+		Export: reporter.ExportReport,
 	}
+}
+
+// localReport is reporter.Collect with the heuristic diagnosis: a report saved
+// from the chat never calls Groq, whatever engine the chat uses.
+func localReport(results []core.AnalysisResult, home string) reporter.Report {
+	m := ai.CollectMetrics()
+	disk := core.ReadDiskSnapshot()
+	diag := ai.Diagnose(ai.SnapshotFromMetrics(results, m, disk), ai.Options{NoAI: true})
+	return reporter.Build(reporter.Inputs{
+		Now: time.Now(), Home: home, Results: results, Metrics: m, Disk: disk,
+		Diagnosis: diag, Engine: ai.EngineLabel(diag.Engine),
+	})
 }
 
 // Tool is one function offered to the model. A read tool has Run; an action
@@ -134,6 +159,13 @@ func (t *Toolbox) Analysis(refresh bool) ([]core.AnalysisResult, time.Time) {
 		t.analysisAt = t.deps.Now()
 	}
 	return t.analysis, t.analysisAt
+}
+
+// forgetAnalysis drops the cache after a cleanup, so the next analyze is fresh.
+func (t *Toolbox) forgetAnalysis() {
+	t.mu.Lock()
+	defer t.mu.Unlock()
+	t.analysis, t.analysisAt = nil, time.Time{}
 }
 
 // cachedAnalysis returns the analysis only if one already ran.

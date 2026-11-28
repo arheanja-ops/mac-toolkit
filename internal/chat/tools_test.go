@@ -11,6 +11,7 @@ import (
 
 	"github.com/arheanja-ops/mac-toolkit/internal/ai"
 	"github.com/arheanja-ops/mac-toolkit/internal/core"
+	"github.com/arheanja-ops/mac-toolkit/internal/reporter"
 	"github.com/arheanja-ops/mac-toolkit/internal/watch"
 )
 
@@ -52,6 +53,13 @@ func fakeDeps(t *testing.T) (Deps, *int) {
 		History: watch.Store{Dir: t.TempDir()},
 		Now:     func() time.Time { return testNow },
 		Home:    "/Users/someone",
+		// Report actions stay inside the temp reports folder; the opener is
+		// disabled for the whole package (main_test.go).
+		SaveReport: func(r []core.AnalysisResult) (reporter.Saved, error) {
+			return reporter.SaveReport(reporter.Build(reporter.Inputs{Now: testNow, Results: r}))
+		},
+		Open:   reporter.OpenReport,
+		Export: reporter.ExportReport,
 	}, &calls
 }
 
