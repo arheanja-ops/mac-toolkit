@@ -31,6 +31,8 @@ type actionItem struct {
 	// openExport marks "Export report": it opens the export form (folder and
 	// variant) instead of running.
 	openExport bool
+	// openChat marks "Assistant": it opens the AI chat panel.
+	openChat bool
 	// view marks the dedicated, refreshable views ('r' re-runs the open one).
 	view viewID
 }
@@ -73,6 +75,7 @@ func buildActions() []actionItem {
 		{label: "Export report", group: "Reports", openExport: true},
 		viewItem("Alerts", "Active alerts", viewAlerts),
 		viewItem("Alerts", "History", viewHistory),
+		{label: "Assistant", group: "Chat", openChat: true},
 		// Session controls. Quit has no run(); it is handled specially by the
 		// model, which returns tea.Quit when this item is selected.
 		{label: "Quit / Salir", group: "Session", quit: true},
