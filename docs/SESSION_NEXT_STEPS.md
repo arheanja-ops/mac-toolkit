@@ -1,13 +1,21 @@
 # 📍 DÓNDE VAMOS — Punto de retomada
 
-**Última actualización:** 2026-11-27
-**Repo:** `arheanja-ops/mac-toolkit` · rama `main` · último release **v1.12.0**
+**Última actualización:** 2026-11-30
+**Repo:** `arheanja-ops/mac-toolkit` · rama `main` · último release **v1.13.0**
 
 ## ⏭️ Siguiente
 
-v1.13.0: chat con IA dentro del toolkit (TUI y `mac-toolkit chat`), con acciones bajo
-confirmación humana. Ideas pendientes: daemon/launchd con la herramienta cerrada, tool MCP
-de historial y umbrales configurables.
+Sin versión planificada. Ideas: daemon/launchd con la herramienta cerrada, tool MCP de
+historial, umbrales configurables y memoria opcional entre sesiones del chat.
+
+## ✅ Resuelto en v1.13.0 "chat con IA"
+
+- `mac-toolkit chat` y panel CHAT (`i`): datos en vivo con herramientas de lectura y
+  acciones (`clean_safe`, reportes, escucha) que solo corren con `si`, con el plan calculado
+  por el código.
+- Ollama local primero, Groq como respaldo con agregados y redacción del texto del usuario.
+- README con diagramas SVG animados en `docs/assets/`.
+  Spec: `docs/specs/2026-11-26-ai-chat.md`.
 
 ## ✅ Resuelto en v1.12.0 "exportar reportes"
 

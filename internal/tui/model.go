@@ -84,6 +84,9 @@ type model struct {
 	chatLog   []string // conversation lines, already prefixed
 	chatInput string
 	chatBusy  bool // the session is starting or a message is in flight
+	// chatPlan is the pending plan of the last reply. The view reads this copy,
+	// never the session, because Send runs off the event loop.
+	chatPlan *chat.Plan
 }
 
 // newModel builds the initial model with the read-only action set. It does not

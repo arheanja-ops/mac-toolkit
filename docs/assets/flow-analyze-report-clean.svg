@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 340" role="img" aria-label="Flujo: análisis, reporte, exportación y limpieza con confirmación">
+  <style>
+    .bg{fill:#ffffff}.box{fill:#f6f8fa;stroke:#d0d7de;stroke-width:1.5}.t{fill:#1f2328;font:600 14px -apple-system,Segoe UI,Helvetica,Arial,sans-serif}
+    .s{fill:#57606a;font:12px -apple-system,Segoe UI,Helvetica,Arial,sans-serif}.h{fill:#1f2328;font:700 17px -apple-system,Segoe UI,Helvetica,Arial,sans-serif}
+    .e{fill:none;stroke:#8c959f;stroke-width:1.6}.dash{stroke-dasharray:5 5;animation:flow 1.2s linear infinite}
+    .blue{fill:#2f81f7}.green{fill:#2da44e}.amber{fill:#d29922}.red{fill:#cf222e}
+    .sb{stroke:#2f81f7}.sg{stroke:#2da44e}.sa{stroke:#d29922}.sr{stroke:#cf222e}
+    .pulse{animation:pulse 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+    .blink{animation:blink 3s steps(1) infinite}
+    @keyframes flow{to{stroke-dashoffset:-20}}
+    @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+    @keyframes blink{0%,60%{opacity:0}61%,100%{opacity:1}}
+    @media (prefers-color-scheme:dark){.bg{fill:#0d1117}.box{fill:#161b22;stroke:#30363d}.t,.h{fill:#e6edf3}.s{fill:#8b949e}.e{stroke:#6e7681}}
+  </style>
+  <rect class="bg" width="920" height="340" rx="12"/>
+  <text class="h" x="24" y="34">Analizar → reportar → exportar · limpiar con gate «si»</text>
+  <!-- edges -->
+  <path id="e1" class="e dash" d="M190 110 H260"/>
+  <path id="e2" class="e dash" d="M450 110 H520"/>
+  <path id="e3" class="e dash" d="M710 110 H745"/>
+  <path id="e4" class="e dash" d="M110 140 V230 H260"/>
+  <path id="e5" class="e dash" d="M450 260 H520"/>
+  <path id="e6" class="e dash" d="M640 260 H690"/>
+  <!-- nodes -->
+  <rect class="box" x="30" y="80" width="160" height="60" rx="10"/><text class="t" x="110" y="106" text-anchor="middle">analyze</text><text class="s" x="110" y="124" text-anchor="middle">11 dominios en paralelo</text>
+  <rect class="box" x="260" y="80" width="190" height="60" rx="10"/><text class="t" x="355" y="106" text-anchor="middle">Report (modelo único)</text><text class="s" x="355" y="124" text-anchor="middle">md · json · html · share/</text>
+  <rect class="box" x="520" y="80" width="190" height="60" rx="10"/><text class="t" x="615" y="106" text-anchor="middle">Carpeta de reportes</text><text class="s" x="615" y="124" text-anchor="middle">archivos 0600 · report --open</text>
+  <rect class="box" x="745" y="80" width="165" height="60" rx="10"/><text class="t" x="827" y="106" text-anchor="middle">--out / tecla e</text><text class="s" x="827" y="124" text-anchor="middle">~/Downloads, sin pisar</text>
+  <rect class="box" x="260" y="230" width="190" height="60" rx="10"/><text class="t" x="355" y="256" text-anchor="middle">Selección (solo safe)</text><text class="s" x="355" y="274" text-anchor="middle">preview: tamaño y riesgo</text>
+  <g class="pulse"><polygon points="580,225 640,260 580,295 520,260" fill="none" stroke-width="2" class="sa"/></g>
+  <text class="t" x="580" y="265" text-anchor="middle">«si»</text>
+  <rect class="box" x="690" y="230" width="210" height="60" rx="10"/><text class="t" x="795" y="256" text-anchor="middle">Borrado + blacklist</text><text class="s" x="795" y="274" text-anchor="middle">audit.json por sesión</text>
+  <text class="s" x="580" y="318" text-anchor="middle">cualquier otra respuesta cancela</text>
+  <text class="s" x="120" y="200">dry-run por defecto</text>
+  <!-- travelling dots -->
+  <circle r="5" class="blue"><animateMotion dur="1.4s" repeatCount="indefinite"><mpath href="#e1"/></animateMotion></circle>
+  <circle r="5" class="blue"><animateMotion dur="1.4s" begin="0.5s" repeatCount="indefinite"><mpath href="#e2"/></animateMotion></circle>
+  <circle r="5" class="blue"><animateMotion dur="1.2s" begin="0.9s" repeatCount="indefinite"><mpath href="#e3"/></animateMotion></circle>
+  <circle r="5" class="amber"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#e4"/></animateMotion></circle>
+  <circle r="5" class="amber"><animateMotion dur="1.2s" begin="1s" repeatCount="indefinite"><mpath href="#e5"/></animateMotion></circle>
+  <circle r="5" class="green blink"><animateMotion dur="1.2s" begin="1.6s" repeatCount="indefinite"><mpath href="#e6"/></animateMotion></circle>
+</svg>

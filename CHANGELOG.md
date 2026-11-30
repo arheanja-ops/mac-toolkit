@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.13.0] - 2026-11-30
+
+### Added
+- **Chat con IA** (`internal/chat`): `mac-toolkit chat [--provider auto|ollama|groq]` y
+  panel CHAT en la TUI (tecla `i`). Responde en español con datos consultados en el
+  momento (memoria, CPU, procesos, batería, sistema, red, análisis de disco cacheado por
+  sesión, doctor, alertas, historial y último reporte), con hasta 6 consultas por turno.
+- **Acciones con gate humano**: `clean_safe`, `save_report`, `open_report`,
+  `export_report` y, solo en la TUI, pausar/reanudar la escucha y las notificaciones. La
+  IA propone, el código calcula el plan con datos reales y solo `si` lo ejecuta; se borra
+  exactamente la lista mostrada (blacklist + audit `approval_mode: chat`).
+- Motor: Ollama local (`OLLAMA_MODEL`, por defecto `qwen2.5`) y, si no está, Groq
+  (`GROQ_API_KEY`). Con Groq solo salen agregados y el texto del usuario se redacta
+  (`[ruta]`, `[hash]`, `[usuario]`) con aviso. El doctor y los reportes del chat usan
+  siempre el motor heurístico local.
+- `watch.Engine.SetPaused`/`SetNotify`: fijan un estado objetivo (no-op si ya estaba).
+- Docs: README renovado con diagramas SVG animados (`docs/assets/`), sección del chat y
+  garantías en `docs/SAFETY.md`.
+
 ## [1.12.0] - 2026-11-27
 
 ### Added

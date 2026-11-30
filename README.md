@@ -5,8 +5,22 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 CLI nativo para macOS: limpieza de disco, monitoreo del sistema, y optimización.
-Incluye una **TUI interactiva estilo k9s** (dos paneles + header en vivo). Binario
-único, cero dependencias de runtime.
+Incluye una **TUI interactiva estilo k9s** (dos paneles + header en vivo), un **modo
+escucha** con alertas y un **chat con IA** que consulta tu Mac y propone acciones que
+solo se ejecutan con tu «si». Binario único, cero dependencias de runtime.
+
+<p align="center">
+  <img src="docs/assets/flow-analyze-report-clean.svg" alt="Analizar, reportar, exportar y limpiar con confirmación" width="100%">
+</p>
+
+| | |
+|---|---|
+| 🧹 **Disco** | 11 dominios en paralelo, preview con riesgo, limpieza solo de items `safe` con `si`, blacklist y audit |
+| 📄 **Reportes** | md, json y html autocontenido + variante share sin rutas; `--out`/`e` los exporta a la carpeta que elijas |
+| 📈 **Escucha** | muestra cada 15 s (≈0,6 % de CPU), alertas sostenidas, notificaciones e historial de 7 días |
+| 💬 **Chat con IA** | Ollama local o Groq; lee datos en vivo y propone acciones con plan calculado por el código |
+| 🩺 **Doctor** | diagnóstico priorizado (heurístico o Groq), siempre solo lectura |
+| 🔌 **MCP** | 12 tools para usar el toolkit desde clientes de chat |
 
 ## Instalación
 
@@ -106,6 +120,7 @@ Menú (`internal/tui/actions.go`):
 | SYSTEM | Battery · System info · Network |
 | REPORTS | Last report · Saved reports · Save report · Open report · Export report |
 | ALERTS | Active alerts · History |
+| CHAT | Assistant (chat con IA) |
 | SESSION | Quit / Salir |
 
 **Teclas en modo normal** (`internal/tui/model.go`):
@@ -124,6 +139,7 @@ Menú (`internal/tui/actions.go`):
 | `u` | CPU (user/sys/idle, load por núcleo, top apps) |
 | `o` | Open report: abre el html del último reporte en el navegador |
 | `e` | Export report: copia el último reporte a una carpeta (por defecto `~/Downloads`; `Tab` completo/share) |
+| `i` | Chat con IA (CHAT → Assistant); `Esc` vuelve al menú sin perder la conversación |
 | `n` | Notificaciones del modo escucha on/off |
 | `w` | Pausar/reanudar el modo escucha |
 | `r` | Refrescar la vista abierta (cualquiera del menú); sin vista abierta no hace nada |
@@ -193,6 +209,10 @@ usada porque el sistema la devuelve cuando hace falta. Esa cifra es la que muest
 mac-toolkit menu     # menú lineal (promptui) — fallback si no hay TUI
 ```
 
+<p align="center">
+  <img src="docs/assets/watch-mode.svg" alt="Modo escucha: muestras, reglas sostenidas, alertas, notificaciones e historial" width="100%">
+</p>
+
 **Modo escucha.** Mientras la TUI está abierta (o con `mac-toolkit watch`), el toolkit
 toma una muestra liviana cada 15 s con `sysctl`, `vm_stat`, `iostat` y `statfs`. Además
 lee `ps` cada 30 s y `pmset` cada 60 s; nunca usa `top`. Medido: ≈0,6 % de CPU y ~20 MB
@@ -247,6 +267,56 @@ determinista (sin depender de internet). También está disponible en la TUI
 > Privacidad: al usar IA solo se envían **agregados** (tamaños por dominio,
 > métricas de sistema) — nunca rutas, nombres de archivo ni PIDs.
 
+### Chat con IA — `chat` y tecla `i`
+
+<p align="center">
+  <img src="docs/assets/chat-gate.svg" alt="Chat con IA: herramientas de lectura, plan calculado por el código y confirmación humana" width="100%">
+</p>
+
+```bash
+mac-toolkit chat                     # REPL en la terminal (/motor, /limpiar, /salir o Ctrl+D)
+mac-toolkit chat --provider ollama   # fuerza el motor: auto | ollama | groq
+```
+
+En la TUI, `i` (o CHAT → Assistant) abre el panel: mientras escribes, los atajos no se
+disparan; `Esc` vuelve al menú y la conversación se conserva.
+
+Pregunta en español: *¿por qué va lento?*, *¿qué pasó a las 10?*, *¿qué puedo limpiar?*,
+*¿cómo está la batería?*. La IA **consulta los datos en el momento** (memoria, CPU,
+procesos, batería, sistema, red, análisis de disco, doctor, alertas, historial y último
+reporte) y muestra qué consultó (`· consultando memoria…`). Hasta 6 consultas por turno; el
+análisis de disco se cachea en la sesión.
+
+**Acciones con gate humano.** La IA solo puede *proponer*; el plan lo calcula el código con
+datos reales y se ejecuta únicamente si respondes `si`:
+
+| Acción | Qué hace al confirmar |
+|--------|-----------------------|
+| `clean_safe` | Borra la lista exacta de items `safe` mostrada (blacklist + audit `approval_mode: chat`) |
+| `save_report` | Guarda un reporte nuevo (md, json, html y share) |
+| `open_report` | Abre el html del último reporte |
+| `export_report` | Copia el último reporte a una carpeta (por defecto `~/Downloads`) |
+| `watch_pause` / `watch_resume` / `notifications` | Solo en la TUI; fijan un estado, no lo alternan |
+
+Cualquier otra respuesta cancela. Una sola acción pendiente a la vez; si la IA dice que
+"ya lo hizo" sin llamar la acción, no pasa nada. Docker no se gestiona desde el chat.
+
+**Motor.** Ollama local si responde y tiene el modelo; si no, Groq si hay
+`GROQ_API_KEY`; si no hay ninguno, el chat explica cómo activar uno.
+
+| Variable | Default | Propósito |
+|----------|---------|-----------|
+| `MAC_TOOLKIT_CHAT_PROVIDER` | `auto` | `auto`, `ollama` o `groq` |
+| `OLLAMA_HOST` | `http://localhost:11434` | Servidor de Ollama |
+| `OLLAMA_MODEL` | `qwen2.5` | Modelo con soporte de tools |
+| `GROQ_API_KEY` / `GROQ_MODEL` / `GROQ_BASE_URL` | como `doctor` | Motor remoto |
+
+> Privacidad: con **Ollama** nada sale del Mac. Con **Groq** solo salen agregados (cifras
+> y, como mucho, el nombre de la app top); tu texto pasa por una redacción que cambia
+> rutas, hashes y tu usuario por `[ruta]`, `[hash]` y `[usuario]`, y el chat te avisa cuando
+> lo hace. El `doctor` del chat y los reportes que guarda usan siempre el motor heurístico
+> local.
+
 ### Comandos directos
 
 ```bash
@@ -286,6 +356,9 @@ mac-toolkit report --list  # Reportes guardados con formatos y variantes
 mac-toolkit report --open  # Abrir el html del último reporte
 mac-toolkit report --out ~/Downloads          # Copiar el último reporte a una carpeta
 mac-toolkit report --share --out ~/Downloads  # Solo la variante share
+
+# Chat con IA
+mac-toolkit chat                   # Pregunta y actúa con tu «si» (Ollama local o Groq)
 ```
 
 ## Dominios de análisis (11)
@@ -331,6 +404,8 @@ pintan ni cuentan como tal. Es lectura pura: no modifica nada del sistema.
   y el modal `si`, con blacklist y audit log
 - **`doctor`** — estrictamente solo lectura (CLI, TUI y MCP)
 - **MCP** — las tools destructivas usan `dry_run=true` por defecto y exigen opt-in (`MAC_TOOLKIT_MCP_ALLOW_DELETE=1`) + `confirm_plan`
+- **Chat con IA** — leer es libre; toda acción la propone la IA, la calcula el código y
+  solo se ejecuta con `si` (cualquier otra respuesta cancela). Con Groq solo salen agregados
 - **Docker** — `docker cleanup --execute` muestra el plan, exige confirmación `si` y escribe audit log
 - **Audit log** JSON por sesión con UUID (`clean` y TUI)
 
@@ -355,9 +430,11 @@ mac-toolkit/
 │   ├── monitor/      # Interfaz + 6 monitors (battery, system, memory, cpu, processes, network) + parser térmico
 │   ├── tui/          # TUI estilo k9s (Bubble Tea): 2 paneles, header en vivo, clean, doctor
 │   ├── ai/           # doctor: snapshot sin PII, motor heurístico, cliente Groq, collect
+│   ├── chat/         # chat con IA: cliente OpenAI-compatible, motor, redacción, tools, gate
+│   ├── watch/        # modo escucha: muestras, reglas, notificaciones, historial
 │   ├── docker/       # backup, cleanup y compact de Docker
 │   ├── cleaner/      # Blacklist + GenericCleaner
-│   └── reporter/     # terminal, markdown, json, audit
+│   └── reporter/     # modelo único de reporte: md, json, html, share, export, audit
 ├── docs/             # requirements, design, tasks, SAFETY, RELEASE_WORKFLOW, specs/, guías MCP
 ├── .kiro/            # Skills, agente y steering para Kiro CLI
 │   ├── agents/       # mac-toolkit-dev (agente Go dev)
@@ -531,12 +608,12 @@ make lint       # go vet ./...
 
 ```bash
 go test ./... -v -count=1
-# 108 tests de nivel superior (167 contando subtests) en 7 paquetes con tests:
-# cmd, ai, analyzer, cleaner, core, monitor, tui
+# 276 tests de nivel superior (342 contando subtests) en 11 paquetes con tests:
+# cmd, ai, analyzer, chat, cleaner, core, docker, monitor, reporter, tui, watch
 ```
 
 ---
 
-*Mac Toolkit v1.9 — Go CLI + TUI (k9s-style) + `doctor` (IA/Groq) + MCP para macOS • [arheanja-ops](https://github.com/arheanja-ops)*
+*Mac Toolkit v1.13 — Go CLI + TUI (k9s-style) + modo escucha + chat con IA + `doctor` + MCP para macOS • [arheanja-ops](https://github.com/arheanja-ops)*
 
 Ver [TOOLKIT_GUIDE.md](TOOLKIT_GUIDE.md) para documentación completa: configuración MCP en Kiro Desktop/CLI, herramientas disponibles, seguridad, skills, y guía de extensibilidad.

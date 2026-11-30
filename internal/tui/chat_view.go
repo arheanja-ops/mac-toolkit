@@ -59,6 +59,7 @@ func (m model) onChatReady(msg chatReadyMsg) model {
 
 func (m model) onChatReply(msg chatReplyMsg) model {
 	m.chatBusy = false
+	m.chatPlan = msg.reply.Pending
 	m.chatLog = append(m.chatLog, msg.reply.ToolLines...)
 	for _, n := range msg.reply.Notes {
 		m.chatLog = append(m.chatLog, "· "+n)
@@ -102,14 +103,14 @@ func (m model) sendChat() (tea.Model, tea.Cmd) {
 	switch text {
 	case "/limpiar":
 		m.chat.Reset()
-		m.chatLog, m.chatInput = nil, ""
+		m.chatLog, m.chatInput, m.chatPlan = nil, "", nil
 		return m, nil
 	case "/motor":
 		m.chatLog = append(m.chatLog, "· IA: "+m.chat.Provider().Label())
 		m.chatInput = ""
 		return m, nil
 	case "":
-		if m.chat.Pending() == nil {
+		if m.chatPlan == nil {
 			return m, nil
 		}
 	}
@@ -232,10 +233,6 @@ func (m model) chatLabel() string {
 }
 
 func (m model) chatDetail(rightW, bodyH int) string {
-	var pending *chat.Plan
-	if m.chat != nil {
-		pending = m.chat.Pending()
-	}
 	w := usableWidth(rightW)
-	return padLines(renderChat(m.chatLog, pending, m.chatInput, m.chatBusy, m.chatLabel(), m.chatErr, w, bodyH))
+	return padLines(renderChat(m.chatLog, m.chatPlan, m.chatInput, m.chatBusy, m.chatLabel(), m.chatErr, w, bodyH))
 }
