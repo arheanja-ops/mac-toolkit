@@ -167,3 +167,17 @@ func TestChatWithoutProvider(t *testing.T) {
 		t.Fatal("without an engine nothing is sent")
 	}
 }
+
+func TestRenderIAIsTidy(t *testing.T) {
+	text := "**Resumen de tu Mac**\n\n- **Modelo:** MacBook Pro (MacBookPro18,3)\n- **CPU:** 8 núcleos (6 performance + 2 efficiency) — uso actual 46 %\n1. Cierra Chrome\n| a | b |\n|---|---|\nSi necesitas más, avísame."
+	for _, w := range []int{30, 50, 80} {
+		out := strings.Join(renderIA(text, w), "\n")
+		assertLinesFit(t, "ia", out, w)
+		if strings.Contains(out, "**") || strings.Contains(out, "|---") {
+			t.Fatalf("w=%d markdown markers must not show:\n%s", w, out)
+		}
+		if !strings.Contains(out, "• ") || !strings.HasPrefix(out, "IA> ") || !strings.Contains(out, "a · b") {
+			t.Fatalf("w=%d bullets, label or table row missing:\n%s", w, out)
+		}
+	}
+}

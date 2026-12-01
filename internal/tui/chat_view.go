@@ -105,6 +105,10 @@ func (m model) sendChat() (tea.Model, tea.Cmd) {
 		m.chat.Reset()
 		m.chatLog, m.chatInput, m.chatPlan = nil, "", nil
 		return m, nil
+	case "/ayuda", "/?":
+		m.chatLog = append(m.chatLog, "· "+strings.ReplaceAll(chat.HelpText(), "\n", "\n· "))
+		m.chatInput = ""
+		return m, nil
 	case "/motor":
 		m.chatLog = append(m.chatLog, "· IA: "+m.chat.Provider().Label())
 		m.chatInput = ""
@@ -118,6 +122,9 @@ func (m model) sendChat() (tea.Model, tea.Cmd) {
 	m.chatInput = ""
 	m.chatBusy = true
 	s := m.chat
+	if p, ok := chat.ExpandCommand(text); ok {
+		text = p
+	}
 	return m, tea.Batch(m.spinner.Tick, func() tea.Msg {
 		r, err := s.Send(context.Background(), text)
 		return chatReplyMsg{reply: r, err: err}
@@ -144,6 +151,9 @@ func wrapLines(s string, w int) []string {
 
 // renderChatLine styles one log entry by its prefix and wraps it.
 func renderChatLine(l string, w int) []string {
+	if strings.HasPrefix(l, "IA> ") {
+		return renderIA(strings.TrimPrefix(l, "IA> "), w)
+	}
 	style := lipgloss.NewStyle()
 	switch {
 	case strings.HasPrefix(l, "tú> "):
@@ -205,7 +215,7 @@ func renderChat(log []string, pending *chat.Plan, input string, busy bool, label
 
 	var body []string
 	if len(log) == 0 && errText == "" {
-		body = wrapLines("Pregunta por memoria, CPU, disco, alertas o reportes. Para actuar te mostraré un plan y solo se ejecuta con «si». /limpiar borra la conversación, /motor muestra el motor y Esc vuelve al menú.", w)
+		body = wrapLines("Pregunta por memoria, CPU, disco, alertas o reportes. Para actuar te mostraré un plan y solo se ejecuta con «si». Escribe /ayuda para ver los atajos (/memoria, /cpu, /disco, /reporte…). Esc vuelve al menú.", w)
 		for i := range body {
 			body[i] = chatToolStyle.Render(body[i])
 		}
