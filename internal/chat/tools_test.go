@@ -183,3 +183,14 @@ func TestHistoryRejectsBadTimes(t *testing.T) {
 		t.Fatal("an invalid time must be an error the model can read")
 	}
 }
+
+func TestResultsRoundFloats(t *testing.T) {
+	d, _ := fakeDeps(t)
+	d.Memory = func() (map[string]any, error) { return map[string]any{"used_gb": 13.450775146484375}, nil }
+	for _, remote := range []bool{false, true} {
+		out := run(t, NewToolbox(d, remote, false), "memory", "{}")
+		if !strings.Contains(out, `"used_gb":13.45`) || strings.Contains(out, "13.4507") {
+			t.Fatalf("remote=%v: floats must be rounded: %s", remote, out)
+		}
+	}
+}

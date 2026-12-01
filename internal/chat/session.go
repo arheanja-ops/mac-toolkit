@@ -169,7 +169,7 @@ func (s *Session) loop(ctx context.Context, r *Reply) error {
 func (s *Session) complete(ctx context.Context, tools []ToolDef) (Message, error) {
 	ctx, cancel := context.WithTimeout(ctx, AICallTimeout)
 	defer cancel()
-	msgs := append([]Message{{Role: "system", Content: systemPrompt}}, trimHistory(s.history, historyKeep)...)
+	msgs := append([]Message{{Role: "system", Content: systemPrompt}}, compactOldResults(trimHistory(s.history, historyKeep))...)
 	return s.p.Client.Complete(ctx, msgs, tools)
 }
 
@@ -236,6 +236,27 @@ func (s *Session) toolReply(c ToolCall, v any) {
 		content = RedactResult(content)
 	}
 	s.history = append(s.history, Message{Role: "tool", ToolCallID: c.ID, Name: c.Name, Content: content})
+}
+
+// compactOldResults replaces the tool results of previous turns with a short
+// marker: their conclusions already live in the assistant's answers, and
+// resending them wastes the engine's token budget. The tool messages stay so
+// every tool call keeps its reply. The history itself is not modified.
+func compactOldResults(h []Message) []Message {
+	lastUser := -1
+	for i, m := range h {
+		if m.Role == "user" {
+			lastUser = i
+		}
+	}
+	out := make([]Message, len(h))
+	copy(out, h)
+	for i := 0; i < lastUser; i++ {
+		if out[i].Role == "tool" {
+			out[i].Content = `{"omitido":"resultado de un turno anterior; consulta de nuevo si lo necesitas"}`
+		}
+	}
+	return out
 }
 
 // trimHistory keeps the last n messages, starting at a user message so an

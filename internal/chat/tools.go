@@ -3,6 +3,7 @@ package chat
 import (
 	"context"
 	"encoding/json"
+	"math"
 	"os"
 	"sort"
 	"sync"
@@ -196,14 +197,38 @@ func decodeArgs(raw json.RawMessage, v any) error {
 	return json.Unmarshal(raw, v)
 }
 
-// toJSON marshals a tool result; remote results pass through RedactResult.
+// toJSON marshals a tool result with floats rounded to 2 decimals (fewer
+// tokens, same meaning); remote results pass through RedactResult.
 func (t *Toolbox) toJSON(v any) (string, error) {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return "", err
 	}
+	var plain any
+	if json.Unmarshal(b, &plain) == nil {
+		if r, err := json.Marshal(roundFloats(plain)); err == nil {
+			b = r
+		}
+	}
 	if t.Remote {
 		return RedactResult(string(b)), nil
 	}
 	return string(b), nil
+}
+
+// roundFloats rounds every number of a decoded JSON value to 2 decimals.
+func roundFloats(v any) any {
+	switch x := v.(type) {
+	case map[string]any:
+		for k, e := range x {
+			x[k] = roundFloats(e)
+		}
+	case []any:
+		for i, e := range x {
+			x[i] = roundFloats(e)
+		}
+	case float64:
+		return math.Round(x*100) / 100
+	}
+	return v
 }

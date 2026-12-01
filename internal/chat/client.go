@@ -12,6 +12,7 @@ import (
 	"io"
 	"net"
 	"net/http"
+	"strconv"
 	"strings"
 )
 
@@ -149,6 +150,9 @@ func (c *HTTPClient) Complete(ctx context.Context, msgs []Message, tools []ToolD
 		}
 		return Message{}, c.redactf("chat: %v", err)
 	}
+	if resp.StatusCode == http.StatusTooManyRequests {
+		return Message{}, rateLimitError(resp.Header.Get("Retry-After"))
+	}
 	if resp.StatusCode != http.StatusOK {
 		return Message{}, c.redactf("chat: status %d: %s", resp.StatusCode, clip(string(raw), 200))
 	}
@@ -160,6 +164,16 @@ func (c *HTTPClient) Complete(ctx context.Context, msgs []Message, tools []ToolD
 		return Message{}, errors.New("chat: la IA devolvió una respuesta vacía")
 	}
 	return r.Choices[0].Message, nil
+}
+
+// rateLimitError explains a 429 without the provider's body (it names the
+// account). Groq's free tier caps tokens per minute.
+func rateLimitError(retryAfter string) error {
+	wait := "un minuto"
+	if n, err := strconv.Atoi(strings.TrimSpace(retryAfter)); err == nil && n > 0 {
+		wait = fmt.Sprintf("%d s", n)
+	}
+	return fmt.Errorf("el motor de IA alcanzó su límite de uso por minuto; espera %s y vuelve a preguntar (o usa /limpiar para enviar menos contexto)", wait)
 }
 
 func isTimeout(err error) bool {
