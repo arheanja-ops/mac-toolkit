@@ -312,3 +312,22 @@ func BenchmarkSamplingCycle(b *testing.B) {
 		eng.Step()
 	}
 }
+
+func TestSettersAreIdempotent(t *testing.T) {
+	eng := &Engine{Eval: NewEvaluator(), Notifier: &Notifier{Enabled: true}}
+	if !eng.SetPaused(true) || eng.SetPaused(true) || !eng.Status().Paused {
+		t.Fatal("SetPaused(true) must change once, then be a no-op")
+	}
+	if !eng.SetPaused(false) || eng.Status().Paused {
+		t.Fatal("SetPaused(false) must resume")
+	}
+	if !eng.SetNotify(false) || eng.SetNotify(false) || eng.Status().Notify {
+		t.Fatal("SetNotify(false) must change once, then be a no-op")
+	}
+	if !eng.SetNotify(true) || !eng.Status().Notify {
+		t.Fatal("SetNotify(true) must turn notifications on")
+	}
+	if (&Engine{Eval: NewEvaluator()}).SetNotify(true) {
+		t.Fatal("without a notifier SetNotify reports no change")
+	}
+}

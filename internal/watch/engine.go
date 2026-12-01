@@ -79,6 +79,30 @@ func (e *Engine) ToggleNotify() bool {
 	return e.Notifier.Enabled
 }
 
+// SetPaused sets the paused state; it reports whether the state changed, so a
+// caller that asked for a target state can tell a no-op apart.
+func (e *Engine) SetPaused(p bool) (changed bool) {
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	if e.paused == p {
+		return false
+	}
+	e.paused = p
+	return true
+}
+
+// SetNotify turns notifications on or off; it reports whether the state
+// changed. Without a notifier there is nothing to change.
+func (e *Engine) SetNotify(on bool) (changed bool) {
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	if e.Notifier == nil || e.Notifier.Enabled == on {
+		return false
+	}
+	e.Notifier.Enabled = on
+	return true
+}
+
 // Step takes one sample and processes it. The read happens outside the lock
 // (it takes about a second), so Status never blocks on the machine.
 func (e *Engine) Step() []Event {

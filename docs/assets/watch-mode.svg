@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 340" role="img" aria-label="Modo escucha: muestras, reglas sostenidas, alertas, notificaciones e historial">
+  <style>
+    .bg{fill:#ffffff}.box{fill:#f6f8fa;stroke:#d0d7de;stroke-width:1.5}.t{fill:#1f2328;font:600 14px -apple-system,Segoe UI,Helvetica,Arial,sans-serif}
+    .s{fill:#57606a;font:12px -apple-system,Segoe UI,Helvetica,Arial,sans-serif}.h{fill:#1f2328;font:700 17px -apple-system,Segoe UI,Helvetica,Arial,sans-serif}
+    .e{fill:none;stroke:#8c959f;stroke-width:1.6}.dash{stroke-dasharray:5 5;animation:flow 1.2s linear infinite}
+    .blue{fill:#2f81f7}.green{fill:#2da44e}.amber{fill:#d29922}.red{fill:#cf222e}
+    .sb{stroke:#2f81f7}.sg{stroke:#2da44e}.sa{stroke:#d29922}.sr{stroke:#cf222e}
+    .pulse{animation:pulse 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+    .blink{animation:blink 3s steps(1) infinite}
+    @keyframes flow{to{stroke-dashoffset:-20}}
+    @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+    @keyframes blink{0%,60%{opacity:0}61%,100%{opacity:1}}
+    @media (prefers-color-scheme:dark){.bg{fill:#0d1117}.box{fill:#161b22;stroke:#30363d}.t,.h{fill:#e6edf3}.s{fill:#8b949e}.e{stroke:#6e7681}}
+  </style>
+  <rect class="bg" width="920" height="340" rx="12"/>
+  <text class="h" x="24" y="34">Modo escucha · alertas sostenidas, no picos</text>
+  <!-- live chart -->
+  <rect class="box" x="30" y="60" width="380" height="250" rx="10"/>
+  <text class="s" x="46" y="84">swap usado · una muestra cada 15 s</text>
+  <line x1="50" y1="140" x2="395" y2="140" class="sr" stroke-dasharray="6 4" stroke-width="1.5"/>
+  <text class="s" x="392" y="132" text-anchor="end">umbral 90 %</text>
+  <rect x="215" y="100" width="180" height="190" fill="#cf222e" opacity="0.08"><animate attributeName="opacity" values="0.04;0.16;0.04" dur="2s" repeatCount="indefinite"/></rect>
+  <text class="s" x="305" y="285" text-anchor="middle">sostenido ≥ ventana → alerta</text>
+  <polyline fill="none" stroke-width="2.4" class="sb" stroke-dasharray="600" stroke-dashoffset="600"
+    points="50,250 80,240 110,230 140,200 170,175 200,150 215,138 240,125 270,118 300,112 330,116 360,110 395,108">
+    <animate attributeName="stroke-dashoffset" values="600;0;0" keyTimes="0;0.7;1" dur="5s" repeatCount="indefinite"/>
+  </polyline>
+  <!-- pipeline -->
+  <path id="w1" class="e dash" d="M410 120 H470"/><path id="w2" class="e dash" d="M640 120 H700"/>
+  <path id="w3" class="e dash" d="M555 150 V200"/><path id="w4" class="e dash" d="M640 230 H700"/>
+  <rect class="box" x="470" y="90" width="170" height="60" rx="10"/><text class="t" x="555" y="116" text-anchor="middle">Reglas</text><text class="s" x="555" y="134" text-anchor="middle">memoria · swap · CPU · disco</text>
+  <g class="pulse"><rect x="700" y="90" width="200" height="60" rx="10" fill="none" stroke-width="2" class="sr"/></g>
+  <text class="t" x="800" y="116" text-anchor="middle">⚠ Alerta</text><text class="s" x="800" y="134" text-anchor="middle">aviso → crítica → resuelta</text>
+  <rect class="box" x="470" y="200" width="170" height="60" rx="10"/><text class="t" x="555" y="226" text-anchor="middle">Historial JSONL</text><text class="s" x="555" y="244" text-anchor="middle">7 días · history --since</text>
+  <rect class="box" x="700" y="200" width="200" height="60" rx="10"/><text class="t" x="800" y="226" text-anchor="middle">Notificación macOS</text><text class="s" x="800" y="244" text-anchor="middle">cooldown 15 min · 6/h</text>
+  <text class="s" x="470" y="300">≈0,6 % de CPU · ~20 MB · sin top ni system_profiler</text>
+  <circle r="5" class="blue"><animateMotion dur="1.2s" repeatCount="indefinite"><mpath href="#w1"/></animateMotion></circle>
+  <circle r="5" class="red"><animateMotion dur="1.2s" begin="0.6s" repeatCount="indefinite"><mpath href="#w2"/></animateMotion></circle>
+  <circle r="5" class="blue"><animateMotion dur="1.2s" begin="0.3s" repeatCount="indefinite"><mpath href="#w3"/></animateMotion></circle>
+  <circle r="5" class="amber"><animateMotion dur="1.2s" begin="0.9s" repeatCount="indefinite"><mpath href="#w4"/></animateMotion></circle>
+</svg>

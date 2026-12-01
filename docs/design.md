@@ -530,6 +530,20 @@ is `Unknown` ("ignorance must not raise an alarm"). `IsThermalAlert` is an allow
 | MCP server version | `mcp.Implementation.Version` is a fixed `"1.0.0"` in `cmd/mcp.go` |
 
 
+## v1.13.0 — AI chat
+
+- `internal/chat`: `HTTPClient` (OpenAI-compatible `/chat/completions` with tools; key
+  redacted in errors) behind the `Completer` interface; `SelectProvider` (Ollama
+  `/api/tags` probe → Groq → `ErrNoProvider`); `RedactText`/`RedactResult`.
+- `Toolbox` with injectable `Deps`: read tools (monitors, cached `analyze`, heuristic
+  `doctor`, `alerts`, `history`, `last_report`; remote results folded by `aggregateMap`)
+  and actions that return a `Plan` (lines rendered by the code, `exec` closure). `Session`
+  runs the loop (≤ 6 tools per turn, 30 s per AI call, history trimmed at user messages)
+  and holds at most one pending plan, executed only after `core.IsAffirmative`.
+- `cmd/chat.go` (REPL) and `internal/tui/chat_view.go` (`chatMode`, key `i`, session
+  created off the event loop). `watch.Engine.SetPaused`/`SetNotify` set target states.
+- Diagrams: `docs/assets/*.svg` (animated, no scripts). Spec: `docs/specs/2026-11-26-ai-chat.md`.
+
 ## v1.11.0 — Listening mode
 
 - `internal/watch`: `Sampler` (light readings via `monitor.ReadLight`, rates from the

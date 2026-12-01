@@ -3,6 +3,7 @@ package tui
 import (
 	"strings"
 
+	"github.com/arheanja-ops/mac-toolkit/internal/chat"
 	"github.com/arheanja-ops/mac-toolkit/internal/core"
 
 	"github.com/charmbracelet/bubbles/list"
@@ -76,6 +77,16 @@ type model struct {
 	// Export form (exportMode): destination folder being typed and variant.
 	exportInput string
 	exportShare bool
+
+	// Chat panel (chatMode). The session lives for the whole TUI run.
+	chat      *chat.Session
+	chatErr   string   // why there is no engine (shown instead of the input)
+	chatLog   []string // conversation lines, already prefixed
+	chatInput string
+	chatBusy  bool // the session is starting or a message is in flight
+	// chatPlan is the pending plan of the last reply. The view reads this copy,
+	// never the session, because Send runs off the event loop.
+	chatPlan *chat.Plan
 }
 
 // newModel builds the initial model with the read-only action set. It does not
@@ -143,6 +154,10 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		return m, headerTick() // reprogram next tick
 	case actionResultMsg:
 		return m.onActionResult(msg), nil
+	case chatReadyMsg:
+		return m.onChatReady(msg), nil
+	case chatReplyMsg:
+		return m.onChatReply(msg), nil
 	case cleanDoneMsg:
 		// Deletion finished off the event loop; capture the summary so
 		// cleaningMode renders freed space / audit path (or an error).
@@ -210,6 +225,8 @@ func (m model) onKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 		return m.onCleaningKey(msg)
 	case exportMode:
 		return m.onExportKey(msg)
+	case chatMode:
+		return m.onChatKey(msg)
 	}
 
 	// While filtering, let the list consume keys (Esc/Enter close the filter).
@@ -250,6 +267,8 @@ func (m model) onKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 		return m.openShortcut(viewOpenReport)
 	case "e":
 		return m.enterExport(), nil
+	case "i":
+		return m.enterChat()
 	case "n":
 		return m.toggleWatch(false)
 	case "w":
@@ -351,6 +370,9 @@ func (m model) execSelected() (tea.Model, tea.Cmd) {
 	}
 	if it.action.openExport {
 		return m.enterExport(), nil
+	}
+	if it.action.openChat {
+		return m.enterChat()
 	}
 	if it.action.run == nil {
 		return m, nil
@@ -567,6 +589,9 @@ func (m model) cleanDetail() string {
 	case exportMode:
 		_, rightW, _ := m.paneGeometry()
 		return padLines(renderExportForm(m.exportInput, m.exportShare, usableWidth(rightW)))
+	case chatMode:
+		_, rightW, bodyH := m.paneGeometry()
+		return m.chatDetail(rightW, bodyH)
 	case confirmMode:
 		// The modal is overlaid in View(); behind it we keep the select list so
 		// the frame size stays stable.
@@ -586,6 +611,8 @@ func (m model) detailTitle() string {
 		return "CLEANING"
 	case exportMode:
 		return "REPORTS · EXPORT"
+	case chatMode:
+		return "CHAT"
 	default:
 		if t, ok := viewTitles[m.openView]; ok {
 			return t
@@ -648,12 +675,16 @@ func renderFooter(mode cleanMode, width int) string {
 		hints = []struct{ key, desc string }{
 			{"⏎", "exportar"}, {"Tab", "completo/share"}, {"Esc", "cancelar"},
 		}
+	case chatMode:
+		hints = []struct{ key, desc string }{
+			{"⏎", "enviar"}, {"Esc", "menú"}, {"/limpiar", "borrar"}, {"/motor", "motor"}, {"Ctrl+C", "salir"},
+		}
 	default:
 		// Full hint set for wide terminals.
 		hints = []struct{ key, desc string }{
 			{"↑↓", "nav"}, {"Tab", "panel"}, {"⏎", "ejecutar"},
 			{"a", "analyze"}, {"c", "clean"}, {"p", "preview"},
-			{"d", "doctor"}, {"m", "memory"}, {"u", "cpu"}, {"o", "html"}, {"e", "exportar"}, {"n", "notif"}, {"w", "escucha"}, {"r", "refrescar"},
+			{"d", "doctor"}, {"m", "memory"}, {"u", "cpu"}, {"o", "html"}, {"e", "exportar"}, {"i", "chat"}, {"n", "notif"}, {"w", "escucha"}, {"r", "refrescar"},
 			{"/", "filtrar"}, {"q", "salir"},
 		}
 		// When the full set does not fit the width it overflows, so drop
