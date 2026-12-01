@@ -235,3 +235,18 @@ func TestResetClearsEverything(t *testing.T) {
 		t.Fatal("reset must drop the plan and the history")
 	}
 }
+
+func TestOlderToolResultsAreNotResent(t *testing.T) {
+	s, sc, _ := newTestSession(t, false, call("c1", "memory", "{}"), text("uno"), text("dos"))
+	send(t, s, "¿memoria?")
+	send(t, s, "¿y ahora?")
+	last := sc.sent[len(sc.sent)-1]
+	for _, m := range toolMessages(last) {
+		if strings.Contains(m.Content, "used_pct") {
+			t.Fatalf("a tool result of a previous turn must not be resent: %s", m.Content)
+		}
+	}
+	if len(toolMessages(last)) != 1 {
+		t.Fatalf("the tool message stays (paired with its call) but compacted: %+v", toolMessages(last))
+	}
+}

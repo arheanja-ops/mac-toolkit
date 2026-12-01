@@ -104,3 +104,17 @@ func TestCompleteRejectsEmptyChoices(t *testing.T) {
 		t.Fatal("empty choices must be an error")
 	}
 }
+
+func TestCompleteRateLimitIsFriendly(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Retry-After", "7")
+		w.WriteHeader(http.StatusTooManyRequests)
+		_, _ = io.WriteString(w, `{"error":{"message":"Rate limit reached in organization org_secret_123"}}`)
+	}))
+	defer srv.Close()
+	c := &HTTPClient{BaseURL: srv.URL, Model: "m", HTTP: srv.Client()}
+	_, err := c.Complete(context.Background(), nil, nil)
+	if err == nil || !strings.Contains(err.Error(), "límite") || !strings.Contains(err.Error(), "7 s") || strings.Contains(err.Error(), "org_secret") {
+		t.Fatalf("want a friendly rate-limit message without the body, got %v", err)
+	}
+}

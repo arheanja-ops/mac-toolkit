@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Chat con Groq: el error 429 (límite de tokens por minuto del plan gratuito) se muestra
+  como un mensaje claro con el tiempo de espera, sin el cuerpo de la respuesta. Para
+  gastar menos tokens, los resultados de herramientas de turnos anteriores ya no se
+  reenvían y las cifras van redondeadas a 2 decimales.
+- La herramienta `cpu` aclara que la carga por núcleo no es un porcentaje.
+
 ## [1.13.0] - 2026-11-30
 
 ### Added

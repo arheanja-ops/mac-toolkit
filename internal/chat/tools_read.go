@@ -38,7 +38,7 @@ func (t *Toolbox) registerRead() {
 	}
 	d := t.deps
 	t.add(monitorTool("memory", "Memoria RAM: uso, presión, swap, paginación y apps que más usan.", d.Memory))
-	t.add(monitorTool("cpu", "CPU: user/sys/idle, carga por núcleo, estado térmico y apps que más usan.", d.CPU))
+	t.add(monitorTool("cpu", "CPU: user/sys/idle en %, carga por núcleo (load*_per_core: número de procesos en cola por núcleo, NO un porcentaje; ≤ 1 es sano, > 2 saturado), estado térmico y apps que más usan.", d.CPU))
 	t.add(monitorTool("battery", "Batería: salud, ciclos, carga y temperatura.", d.Battery))
 	t.add(monitorTool("system", "Equipo: modelo, chip, núcleos, RAM, macOS y estado térmico.", d.System))
 	t.add(monitorTool("network", "Red: conexión, interfaz y tráfico.", d.Network))
