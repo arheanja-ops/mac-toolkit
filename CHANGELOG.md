@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Chat: atajos `/resumen`, `/memoria`, `/cpu`, `/disco`, `/procesos`, `/bateria`, `/red`,
+  `/sistema`, `/doctor`, `/alertas`, `/historial`, `/ultimo`, `/reporte`, `/abrir`,
+  `/exportar` y `/liberar`, más `/ayuda`. Las acciones siguen pidiendo «si».
+
+### Changed
+- Chat: las respuestas se muestran ordenadas (negritas, viñetas •, tablas como filas) en la
+  TUI y en la terminal, y el asistente responde con una conclusión y pocas viñetas.
+
 ## [1.13.0] - 2026-12-01
 
 ### Added

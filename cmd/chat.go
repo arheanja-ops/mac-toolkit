@@ -56,7 +56,7 @@ const chatGateLine = "Escribe «si» para ejecutar o «no» para cancelar."
 // A pending plan is printed by the code and only «si» executes it (the session
 // enforces it); EOF with a pending plan leaves it unexecuted.
 func runChatREPL(in io.Reader, out io.Writer, s *chat.Session) error {
-	fmt.Fprintf(out, "mac-toolkit chat · IA: %s\n/motor, /limpiar, /salir (o Ctrl+D)\n\n", s.Provider().Label())
+	fmt.Fprintf(out, "mac-toolkit chat · IA: %s\n/ayuda lista los atajos (/memoria, /reporte…) · /motor, /limpiar, /salir (o Ctrl+D)\n\n", s.Provider().Label())
 	sc := bufio.NewScanner(in)
 	sc.Buffer(make([]byte, 64*1024), 64*1024)
 	for {
@@ -82,10 +82,16 @@ func runChatREPL(in io.Reader, out io.Writer, s *chat.Session) error {
 			s.Reset()
 			fmt.Fprintln(out, "· Conversación borrada")
 			continue
+		case "/ayuda", "/?":
+			fmt.Fprintln(out, chat.HelpText())
+			continue
 		case "":
 			if s.Pending() == nil {
 				continue
 			}
+		}
+		if p, ok := chat.ExpandCommand(line); ok {
+			line = p
 		}
 		fmt.Fprintln(out, "· pensando…")
 		r, err := s.Send(context.Background(), line)
@@ -100,7 +106,7 @@ func runChatREPL(in io.Reader, out io.Writer, s *chat.Session) error {
 			continue
 		}
 		if r.Text != "" {
-			fmt.Fprintln(out, "IA> "+r.Text)
+			fmt.Fprintln(out, "IA> "+chat.Plain(r.Text))
 		}
 		if p := r.Pending; p != nil {
 			fmt.Fprintln(out, "┌ Plan")

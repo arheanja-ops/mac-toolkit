@@ -274,9 +274,14 @@ determinista (sin depender de internet). También está disponible en la TUI
 </p>
 
 ```bash
-mac-toolkit chat                     # REPL en la terminal (/motor, /limpiar, /salir o Ctrl+D)
+mac-toolkit chat                     # REPL en la terminal (/ayuda, /motor, /limpiar, /salir o Ctrl+D)
 mac-toolkit chat --provider ollama   # fuerza el motor: auto | ollama | groq
 ```
+
+**Atajos** (también en la TUI): `/resumen`, `/memoria`, `/cpu`, `/disco`, `/procesos`, `/bateria`,
+`/red`, `/sistema`, `/doctor`, `/alertas`, `/historial`, `/ultimo`, y los que actúan con
+plan y «si»: `/reporte` (generar y guardar), `/abrir`, `/exportar` y `/liberar`. `/ayuda` los lista.
+Las respuestas salen ordenadas: frase de conclusión, viñetas y cifras en negrita.
 
 En la TUI, `i` (o CHAT → Assistant) abre el panel: mientras escribes, los atajos no se
 disparan; `Esc` vuelve al menú y la conversación se conserva.
