@@ -11,7 +11,10 @@ permissions:
 jobs:
   goreleaser:
     name: build · release
-    runs-on: macos-latest
+    # The darwin binaries are built with CGO_ENABLED=0, so Linux cross-compiles
+    # them (macOS runners are scarce and the release got stuck in the queue).
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v5

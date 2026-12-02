@@ -9,10 +9,18 @@ on:
 permissions:
   contents: read
 
+# A new push to the same branch cancels the run in progress.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     name: vet · test · build
-    runs-on: macos-latest
+    # Linux runners are plentiful; the binary is built with CGO_ENABLED=0, so the
+    # macOS targets are cross-compiled here instead of waiting for a macOS runner.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -28,11 +36,38 @@ jobs:
           go mod tidy
           git diff --exit-code go.mod go.sum
 
-      - name: Vet
-        run: go vet ./...
+      - name: Vet (linux and darwin)
+        run: |
+          go vet ./...
+          GOOS=darwin GOARCH=arm64 go vet ./...
 
       - name: Test
         run: go test -race ./...
 
-      - name: Build
-        run: go build -o bin/toolkit
+      - name: Build macOS binaries
+        env:
+          CGO_ENABLED: "0"
+        run: |
+          GOOS=darwin GOARCH=arm64 go build -o bin/toolkit-darwin-arm64 .
+          GOOS=darwin GOARCH=amd64 go build -o bin/toolkit-darwin-amd64 .
+
+  # Real macOS check, only after a merge to main and never blocking: the macOS
+  # runners are scarce and a queued job must not hold up a pull request.
+  macos:
+    name: macOS tests
+    if: github.event_name == 'push'
+    runs-on: macos-latest
+    timeout-minutes: 20
+    continue-on-error: true
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up Go
+        uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Test
+        run: go test ./...
