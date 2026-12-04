@@ -7,12 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.13.1] - 2026-12-04
+
+Incluye todo lo de la 1.13.0, cuyo release no llegó a publicar binarios (los runners macOS
+de GitHub no tenían capacidad).
+
 ### Added
 - Chat: atajos `/resumen`, `/memoria`, `/cpu`, `/disco`, `/procesos`, `/bateria`, `/red`,
   `/sistema`, `/doctor`, `/alertas`, `/historial`, `/ultimo`, `/reporte`, `/abrir`,
   `/exportar` y `/liberar`, más `/ayuda`. Las acciones siguen pidiendo «si».
 
 ### Changed
+- CI y release corren en runners Linux con compilación cruzada a macOS (los binarios usan
+  `CGO_ENABLED=0`); las pruebas en macOS pasan a un workflow semanal y manual.
 - Chat: las respuestas se muestran ordenadas (negritas, viñetas •, tablas como filas) en la
   TUI y en la terminal, y el asistente responde con una conclusión y pocas viñetas.
 
