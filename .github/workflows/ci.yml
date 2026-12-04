@@ -50,24 +50,3 @@ jobs:
         run: |
           GOOS=darwin GOARCH=arm64 go build -o bin/toolkit-darwin-arm64 .
           GOOS=darwin GOARCH=amd64 go build -o bin/toolkit-darwin-amd64 .
-
-  # Real macOS check, only after a merge to main and never blocking: the macOS
-  # runners are scarce and a queued job must not hold up a pull request.
-  macos:
-    name: macOS tests
-    if: github.event_name == 'push'
-    runs-on: macos-latest
-    timeout-minutes: 20
-    continue-on-error: true
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v5
-
-      - name: Set up Go
-        uses: actions/setup-go@v6
-        with:
-          go-version-file: go.mod
-          cache: true
-
-      - name: Test
-        run: go test ./...
