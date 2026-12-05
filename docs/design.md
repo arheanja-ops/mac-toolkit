@@ -406,8 +406,9 @@ toolkit (no args)
   for all 4 modes.
 - **Integration tests**: End-to-end test of `analyze` and `clean --execute` on
   a temp directory with known contents.
-- **No mocks for gopsutil**: Use real system calls in CI (macOS runners).
-  Skip gracefully on non-darwin.
+- **No mocks for gopsutil**: Use real system calls where available. CI runs on
+  Linux (darwin targets cross-compiled with `CGO_ENABLED=0`), so tests skip
+  gracefully on non-darwin; the weekly `macos.yml` workflow runs them on macOS.
 
 ---
 
@@ -544,6 +545,20 @@ is `Unknown` ("ignorance must not raise an alarm"). `IsThermalAlert` is an allow
   created off the event loop). `watch.Engine.SetPaused`/`SetNotify` set target states.
 - Diagrams: `docs/assets/*.svg` (animated, no scripts). Spec: `docs/specs/2026-11-26-ai-chat.md`.
 
+
+## v1.13.1 — chat polish and Linux CI
+
+- **Shortcuts** (`internal/chat/commands.go`): `/resumen`, `/memoria`, `/cpu`, `/disco`,
+  `/procesos`, `/bateria`, `/red`, `/sistema`, `/doctor`, `/alertas`, `/historial`,
+  `/ultimo`, `/reporte`, `/abrir`, `/exportar`, `/liberar` expand to a fixed request sent to
+  the model; actions still return a plan and wait for «si». `/ayuda` lists them.
+- **Tidy answers**: the TUI renders the model's light markdown (`internal/tui/chat_format.go`:
+  bold, bullets, numbered lists, tables as rows, hanging indent); the REPL uses `chat.Plain`.
+  The system prompt asks for a conclusion plus up to 5 bullets and no invented data.
+- **Token budget (Groq free tier)**: tool results of previous turns are compacted, numbers
+  rounded to 2 decimals, and a 429 becomes a clear message with the wait time.
+- **CI**: `ci.yml` and `release.yml` run on `ubuntu-latest` with darwin cross-compilation;
+  `macos.yml` runs the tests on macOS weekly and on demand.
 ## v1.11.0 — Listening mode
 
 - `internal/watch`: `Sampler` (light readings via `monitor.ReadLight`, rates from the

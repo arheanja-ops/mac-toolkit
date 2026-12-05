@@ -1,12 +1,20 @@
 # 📍 DÓNDE VAMOS — Punto de retomada
 
-**Última actualización:** 2026-11-30
-**Repo:** `arheanja-ops/mac-toolkit` · rama `main` · último release **v1.13.0**
+**Última actualización:** 2026-12-04
+**Repo:** `arheanja-ops/mac-toolkit` · rama `main` · último release **v1.13.1**
 
 ## ⏭️ Siguiente
 
 Sin versión planificada. Ideas: daemon/launchd con la herramienta cerrada, tool MCP de
 historial, umbrales configurables y memoria opcional entre sesiones del chat.
+
+## ✅ Resuelto en v1.13.1 "chat pulido y CI en Linux"
+
+- Atajos del chat (`/memoria`, `/cpu`, `/disco`, `/reporte`, `/exportar`, `/liberar`…) y
+  `/ayuda`; respuestas ordenadas (negritas, viñetas, sin markdown crudo).
+- Groq gratuito: mensaje claro ante el límite por minuto y menos tokens por turno.
+- CI y release en `ubuntu-latest` con compilación cruzada a macOS; pruebas en macOS real en
+  `macos.yml` (lunes y manual). La v1.13.0 quedó como tag sin binarios: usar la v1.13.1.
 
 ## ✅ Resuelto en v1.13.0 "chat con IA"
 

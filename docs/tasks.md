@@ -151,6 +151,7 @@ Makefile, build verification, final cleanup.
 - [x] **9.6d** (v1.11.0) Modo escucha: muestreo liviano, alertas sostenidas, notificaciones con anti-spam, ALERTS en la TUI, `watch` e `history`, historial de 7 días. Spec `docs/specs/2026-11-25-watch-mode.md`
 - [x] **9.6e** (v1.12.0) Exportar reportes: `report --out`, `analyze --out` y Export report (`e`) en la TUI; carpeta nueva por exportación, sin sobrescribir
 - [x] **9.6f** (v1.13.0) Chat con IA: `chat` y panel CHAT (`i`), herramientas de lectura, acciones con gate `si` y plan calculado por el código, Ollama/Groq con redacción; README con SVG animados. Spec `docs/specs/2026-11-26-ai-chat.md`
+- [x] **9.6g** (v1.13.1) Chat: atajos (`/memoria`, `/reporte`, `/ayuda`…), respuestas ordenadas en TUI y terminal, límite de Groq claro y menos tokens por turno. CI y release en Linux con compilación cruzada; pruebas macOS semanales (`macos.yml`)
 - [ ] **9.7** TUI-2.1: limpiar items `warn`/`danger` desde la TUI con confirmación por item (no implementado)
 - [ ] **9.8** Acciones Docker desde la TUI (no implementado)
 
