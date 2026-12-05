@@ -20,8 +20,13 @@ feature branch → PR → CI (vet·test·build) → merge a main
 
 | Etapa | Qué corre | Dónde |
 |-------|-----------|-------|
-| PR abierto/actualizado | `go mod tidy` check · `go vet` · `go test -race` · `go build` | `.github/workflows/ci.yml` (macos-latest) |
-| Tag `v*.*.*` pusheado | GoReleaser build + publish | `.github/workflows/release.yml` |
+| PR abierto/actualizado y push a `main` | `go mod tidy` check · `go vet` (linux y darwin) · `go test -race` · build darwin arm64/amd64 | `.github/workflows/ci.yml` (ubuntu-latest) |
+| Tag `v*.*.*` pusheado | GoReleaser build + publish | `.github/workflows/release.yml` (ubuntu-latest) |
+| Lunes 06:00 UTC o *Run workflow* | `go test ./...` en macOS real | `.github/workflows/macos.yml` (macos-latest) |
+
+Los binarios usan `CGO_ENABLED=0`, así que Linux los compila para macOS por compilación
+cruzada. Las pruebas en macOS real van aparte porque los runners macOS de GitHub a veces
+no tienen capacidad: un job en cola no debe bloquear un PR ni un release.
 
 ---
 

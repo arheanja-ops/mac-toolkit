@@ -613,7 +613,7 @@ make lint       # go vet ./...
 
 ```bash
 go test ./... -v -count=1
-# 276 tests de nivel superior (342 contando subtests) en 11 paquetes con tests:
+# 282 tests de nivel superior (348 contando subtests) en 11 paquetes con tests:
 # cmd, ai, analyzer, chat, cleaner, core, docker, monitor, reporter, tui, watch
 ```
 
