@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.14.0] - 2026-12-09
+
 ### Added
 - `evidence`: informe del estado del equipo a partir del historial de la escucha (hasta 7 días),
   en html, json y pdf. El veredicto muestra sus reglas y umbrales y no concluye con datos
