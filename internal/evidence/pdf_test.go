@@ -13,10 +13,10 @@ import (
 // fakeBrowser installs a browser that exists and a runner; it restores both.
 func fakeBrowser(t *testing.T, run func(ctx context.Context, bin string, args ...string) error) {
 	t.Helper()
-	oldExists, oldRun := browserExists, RunBrowser
-	browserExists = func(p string) bool { return strings.Contains(p, "Google Chrome") }
+	oldExists, oldRun := BrowserExists, RunBrowser
+	BrowserExists = func(p string) bool { return strings.Contains(p, "Google Chrome") }
 	RunBrowser = run
-	t.Cleanup(func() { browserExists, RunBrowser = oldExists, oldRun })
+	t.Cleanup(func() { BrowserExists, RunBrowser = oldExists, oldRun })
 }
 
 func paths(t *testing.T) (html, pdf string) {
@@ -69,9 +69,9 @@ func TestMakePDFArgsAndCleanup(t *testing.T) {
 
 func TestMakePDFNoBrowser(t *testing.T) {
 	html, pdf := paths(t)
-	old := browserExists
-	browserExists = func(string) bool { return false }
-	t.Cleanup(func() { browserExists = old })
+	old := BrowserExists
+	BrowserExists = func(string) bool { return false }
+	t.Cleanup(func() { BrowserExists = old })
 	if err := MakePDF(html, pdf); !errors.Is(err, ErrNoBrowser) {
 		t.Fatalf("want ErrNoBrowser, got %v", err)
 	}

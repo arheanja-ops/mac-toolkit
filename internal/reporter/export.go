@@ -89,6 +89,11 @@ func checkDest(dest string) (string, error) {
 	return dest, nil
 }
 
+// ValidateDest checks an export destination (absolute, not a file, not inside
+// the reports folder) and returns it cleaned, so a caller can refuse a bad
+// --out before writing anything.
+func ValidateDest(dest string) (string, error) { return checkDest(dest) }
+
 // ExportFolder copies the named files of srcDir (inside the reports folder)
 // into a NEW folder called name under dest, with the same guarantees as
 // ExportReport: never overwrites (-2, -3… on repeats), never writes into the

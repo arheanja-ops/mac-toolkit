@@ -56,9 +56,9 @@ func TestSaveShareFolderName(t *testing.T) {
 
 func TestSavePDFFailureKeepsHTML(t *testing.T) {
 	tempReports(t)
-	old := browserExists
-	browserExists = func(string) bool { return false }
-	t.Cleanup(func() { browserExists = old })
+	old := BrowserExists
+	BrowserExists = func(string) bool { return false }
+	t.Cleanup(func() { BrowserExists = old })
 	s, err := Save(build("en", badHistory(), ""), true)
 	if err != nil {
 		t.Fatalf("a missing browser must not fail the save: %v", err)

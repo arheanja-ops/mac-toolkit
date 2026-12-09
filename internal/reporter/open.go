@@ -26,14 +26,24 @@ func OpenReport(runDir string, share bool) (string, error) {
 	if share {
 		p = filepath.Join(runDir, ShareDir, FileHTML)
 	}
-	if !filepath.IsAbs(p) || !strings.HasPrefix(p, filepath.Clean(core.ReportsDir())+string(filepath.Separator)) {
-		return "", fmt.Errorf("refusing to open %q: outside the reports folder", p)
-	}
-	if _, err := os.Stat(p); err != nil {
-		return "", fmt.Errorf("no HTML report here: %w", err)
-	}
-	if err := OpenFn(p); err != nil {
-		return p, fmt.Errorf("open: %w", err)
+	if err := OpenFile(p); err != nil {
+		return p, err
 	}
 	return p, nil
+}
+
+// OpenFile opens one existing file that lives inside the reports folder (an
+// html or pdf report). Any other path is refused, so the opener can never be
+// pointed at an arbitrary file.
+func OpenFile(p string) error {
+	if !filepath.IsAbs(p) || !strings.HasPrefix(p, filepath.Clean(core.ReportsDir())+string(filepath.Separator)) {
+		return fmt.Errorf("refusing to open %q: outside the reports folder", p)
+	}
+	if _, err := os.Stat(p); err != nil {
+		return fmt.Errorf("no report file here: %w", err)
+	}
+	if err := OpenFn(p); err != nil {
+		return fmt.Errorf("open: %w", err)
+	}
+	return nil
 }

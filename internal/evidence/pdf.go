@@ -16,10 +16,10 @@ var ErrNoBrowser = errors.New("no Chromium browser found")
 // pdfTimeout bounds the browser run; a var so tests can shorten it.
 var pdfTimeout = 30 * time.Second
 
-// browserExists and RunBrowser are the seams tests replace, so no test looks
+// BrowserExists and RunBrowser are the seams tests replace, so no test looks
 // at the real /Applications or launches a browser.
 var (
-	browserExists = func(p string) bool { _, err := os.Stat(p); return err == nil }
+	BrowserExists = func(p string) bool { _, err := os.Stat(p); return err == nil }
 	RunBrowser    = func(ctx context.Context, bin string, args ...string) error {
 		return exec.CommandContext(ctx, bin, args...).Run()
 	}
@@ -59,7 +59,7 @@ func MakePDF(htmlPath, pdfPath string) error {
 		return fmt.Errorf("pdf: paths must be absolute")
 	}
 	home, _ := os.UserHomeDir()
-	bin, ok := FindBrowser(browserExists, home)
+	bin, ok := FindBrowser(BrowserExists, home)
 	if !ok {
 		return ErrNoBrowser
 	}
