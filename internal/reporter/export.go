@@ -37,20 +37,12 @@ func ExpandHome(p, home string) string {
 // overwrites anything (a repeated export gets a "-2", "-3"… suffix), and the
 // copies stay private (0600) like the originals. dest is created if missing.
 func ExportReport(runDir, dest string, share bool) (string, []string, error) {
-	reports := filepath.Clean(core.ReportsDir()) + string(filepath.Separator)
 	runDir = filepath.Clean(runDir)
-	if !filepath.IsAbs(runDir) || !strings.HasPrefix(runDir+string(filepath.Separator), reports) || runDir+string(filepath.Separator) == reports {
-		return "", nil, fmt.Errorf("refusing to export %q: outside the reports folder", runDir)
+	if err := checkInReports(runDir); err != nil {
+		return "", nil, err
 	}
-	dest = filepath.Clean(strings.TrimSpace(dest))
-	if strings.TrimSpace(dest) == "" || dest == "." || !filepath.IsAbs(dest) {
-		return "", nil, fmt.Errorf("la carpeta de destino debe ser una ruta absoluta (o empezar por ~/)")
-	}
-	if strings.HasPrefix(dest+string(filepath.Separator), reports) {
-		return "", nil, fmt.Errorf("la carpeta de destino no puede estar dentro de la carpeta de reportes")
-	}
-	if info, err := os.Stat(dest); err == nil && !info.IsDir() {
-		return "", nil, fmt.Errorf("%s no es una carpeta", dest)
+	if _, err := checkDest(dest); err != nil {
+		return "", nil, err
 	}
 
 	src, name := runDir, ExportPrefix+filepath.Base(runDir)
@@ -69,7 +61,51 @@ func ExportReport(runDir, dest string, share bool) (string, []string, error) {
 		}
 		return "", nil, fmt.Errorf("no hay archivos de reporte en %s", runDir)
 	}
+	return ExportFolder(src, dest, name, names)
+}
 
+// checkInReports refuses a source folder outside (or equal to) the reports folder.
+func checkInReports(dir string) error {
+	reports := filepath.Clean(core.ReportsDir()) + string(filepath.Separator)
+	if !filepath.IsAbs(dir) || !strings.HasPrefix(dir+string(filepath.Separator), reports) || dir+string(filepath.Separator) == reports {
+		return fmt.Errorf("refusing to export %q: outside the reports folder", dir)
+	}
+	return nil
+}
+
+// checkDest validates and cleans an export destination.
+func checkDest(dest string) (string, error) {
+	reports := filepath.Clean(core.ReportsDir()) + string(filepath.Separator)
+	dest = filepath.Clean(strings.TrimSpace(dest))
+	if strings.TrimSpace(dest) == "" || dest == "." || !filepath.IsAbs(dest) {
+		return "", fmt.Errorf("la carpeta de destino debe ser una ruta absoluta (o empezar por ~/)")
+	}
+	if strings.HasPrefix(dest+string(filepath.Separator), reports) {
+		return "", fmt.Errorf("la carpeta de destino no puede estar dentro de la carpeta de reportes")
+	}
+	if info, err := os.Stat(dest); err == nil && !info.IsDir() {
+		return "", fmt.Errorf("%s no es una carpeta", dest)
+	}
+	return dest, nil
+}
+
+// ExportFolder copies the named files of srcDir (inside the reports folder)
+// into a NEW folder called name under dest, with the same guarantees as
+// ExportReport: never overwrites (-2, -3… on repeats), never writes into the
+// reports folder, copies stay private (0600). It returns the folder and the
+// copied files.
+func ExportFolder(srcDir, dest, name string, files []string) (string, []string, error) {
+	srcDir = filepath.Clean(srcDir)
+	if err := checkInReports(srcDir); err != nil {
+		return "", nil, err
+	}
+	dest, err := checkDest(dest)
+	if err != nil {
+		return "", nil, err
+	}
+	if len(files) == 0 {
+		return "", nil, fmt.Errorf("no hay archivos que exportar en %s", srcDir)
+	}
 	if err := os.MkdirAll(dest, 0o700); err != nil {
 		return "", nil, fmt.Errorf("creando %s: %w", dest, err)
 	}
@@ -77,15 +113,15 @@ func ExportReport(runDir, dest string, share bool) (string, []string, error) {
 	if err != nil {
 		return "", nil, err
 	}
-	var files []string
-	for _, f := range names {
+	var copied []string
+	for _, f := range files {
 		p := filepath.Join(out, f)
-		if err := copyPrivate(filepath.Join(src, f), p); err != nil {
-			return out, files, err
+		if err := copyPrivate(filepath.Join(srcDir, f), p); err != nil {
+			return out, copied, err
 		}
-		files = append(files, p)
+		copied = append(copied, p)
 	}
-	return out, files, nil
+	return out, copied, nil
 }
 
 // newFolder creates dest/name, or dest/name-2, -3… when it already exists.
