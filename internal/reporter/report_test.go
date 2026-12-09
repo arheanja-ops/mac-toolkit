@@ -266,3 +266,10 @@ func TestOpenReportUsesInjectedRunnerOnly(t *testing.T) {
 		t.Fatal("runner error must surface")
 	}
 }
+
+func TestHostFromMetricsMatchesBuildHost(t *testing.T) {
+	m := ai.Metrics{}
+	if HostFromMetrics(m) != buildHost(m) {
+		t.Fatal("HostFromMetrics must expose buildHost unchanged")
+	}
+}

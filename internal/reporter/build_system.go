@@ -10,6 +10,10 @@ func fnum(d map[string]any, k string) float64 { v, _ := d[k].(float64); return v
 func inum(d map[string]any, k string) int     { v, _ := d[k].(int); return v }
 func str(d map[string]any, k string) string   { v, _ := d[k].(string); return v }
 
+// HostFromMetrics exposes the hardware identity for other reports (the serial
+// number is still never requested).
+func HostFromMetrics(m ai.Metrics) Host { return buildHost(m) }
+
 // buildHost reads the hardware identity. The serial number is never requested.
 func buildHost(m ai.Metrics) Host {
 	return Host{
