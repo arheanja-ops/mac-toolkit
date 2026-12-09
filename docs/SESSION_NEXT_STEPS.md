@@ -1,12 +1,24 @@
 # 📍 DÓNDE VAMOS — Punto de retomada
 
-**Última actualización:** 2026-12-04
+**Última actualización:** 2026-12-08
 **Repo:** `arheanja-ops/mac-toolkit` · rama `main` · último release **v1.13.1**
 
 ## ⏭️ Siguiente
 
-Sin versión planificada. Ideas: daemon/launchd con la herramienta cerrada, tool MCP de
-historial, umbrales configurables y memoria opcional entre sesiones del chat.
+**Comando `evidence`:** informe PDF (es/en) del estado del equipo a partir del historial de
+la escucha, para justificar una mejora o un reemplazo.
+
+Decidido:
+- Veredicto con reglas visibles: cada conclusión muestra el dato y el umbral; sin datos
+  suficientes no concluye.
+- PDF desde HTML autocontenido con un navegador Chromium en modo headless; sin navegador,
+  queda el HTML listo para imprimir.
+
+Pendiente: escribir y aprobar el diseño (periodo, cobertura de datos, variante `--share`,
+umbrales alineados con las alertas) antes de programar.
+
+Otras ideas: escucha como servicio (launchd), Homebrew tap con binario notarizado, app de
+barra de menú, tool MCP de historial y umbrales configurables.
 
 ## ✅ Resuelto en v1.13.1 "chat pulido y CI en Linux"
 
