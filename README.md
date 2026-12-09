@@ -322,6 +322,28 @@ Cualquier otra respuesta cancela. Una sola acción pendiente a la vez; si la IA 
 > lo hace. El `doctor` del chat y los reportes que guarda usan siempre el motor heurístico
 > local.
 
+### Evidencia — `evidence`
+
+Convierte el historial de la escucha (hasta 7 días) en un informe para adjuntar a un ticket o
+a una petición de cambio de equipo. El veredicto muestra sus reglas: cada fila dice qué se midió,
+los umbrales de atención y de problema y el resultado.
+
+| Regla | Atención | Problema |
+|-------|----------|----------|
+| Presión de memoria en aviso o crítica | ≥ 10 % de las muestras | ≥ 25 % |
+| Swap usado (promedio) | ≥ 25 % | ≥ 50 % |
+| Paginación intensa | ≥ 1 % | ≥ 5 % |
+| CPU saturada | ≥ 3 % | ≥ 10 % |
+| Disco con poco espacio | alguna muestra | ≥ 10 % |
+| Estado térmico en alerta | ≥ 1 % | ≥ 5 % |
+
+- Con menos de 2 días con datos o 480 muestras no concluye: lo dice y explica qué falta.
+- El PDF se genera con Chrome, Edge, Brave o Chromium si hay alguno; si no, queda el html
+  (imprimible a PDF) y el aviso.
+- Guarda en la carpeta de reportes (`evidence_<fecha>`); `--out` copia a una carpeta nueva sin
+  sobrescribir. El número de serie solo se lee con `--include-serial`.
+- Spec: `docs/specs/2026-12-09-evidence.md`.
+
 ### Comandos directos
 
 ```bash
@@ -361,6 +383,13 @@ mac-toolkit report --list  # Reportes guardados con formatos y variantes
 mac-toolkit report --open  # Abrir el html del último reporte
 mac-toolkit report --out ~/Downloads          # Copiar el último reporte a una carpeta
 mac-toolkit report --share --out ~/Downloads  # Solo la variante share
+
+# Evidencia (informe PDF del estado del equipo)
+mac-toolkit evidence                     # Últimos 7 días de la escucha → html + json + pdf
+mac-toolkit evidence --days 3 --lang en  # Periodo e idioma (por defecto el de $LANG)
+mac-toolkit evidence --share             # Sin número de serie ni nombres de apps
+mac-toolkit evidence --include-serial    # Añade el número de serie (opcional)
+mac-toolkit evidence --out ~/Downloads   # Copiar a una carpeta nueva; --no-pdf, --open
 
 # Chat con IA
 mac-toolkit chat                   # Pregunta y actúa con tu «si» (Ollama local o Groq)

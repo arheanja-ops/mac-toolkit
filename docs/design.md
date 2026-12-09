@@ -531,6 +531,18 @@ is `Unknown` ("ignorance must not raise an alarm"). `IsThermalAlert` is an allow
 | MCP server version | `mcp.Implementation.Version` is a fixed `"1.0.0"` in `cmd/mcp.go` |
 
 
+## v1.14.0 — Evidence (`internal/evidence`)
+
+- `Measure` agrega el historial en porcentajes de muestras (un denominador por métrica, solo
+  muestras válidas), cobertura por día y cubos de 30 min; `Evaluate` aplica las reglas
+  (`rules.go`) y da el veredicto con prioridad memoria > CPU > disco > térmico > atención.
+- `Build` junta medidas, equipo (`reporter.HostFromMetrics`) y veredicto en un solo modelo;
+  `HTML` (plantilla `html/template`, CSS y SVG en línea, sin recursos externos), `JSON` y
+  `Share` (sin serie ni nombres de apps) lo reutilizan. Textos es/en en `i18n.go`.
+- `MakePDF` imprime el html con Chromium headless (`RunBrowser`/`BrowserExists` inyectables);
+  `Save` nunca falla por el PDF (`Saved.PDFErr`); `Export` usa `reporter.ExportFolder`.
+- Spec: `docs/specs/2026-12-09-evidence.md`.
+
 ## v1.13.0 — AI chat
 
 - `internal/chat`: `HTTPClient` (OpenAI-compatible `/chat/completions` with tools; key

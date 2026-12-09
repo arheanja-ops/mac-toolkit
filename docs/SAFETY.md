@@ -202,6 +202,16 @@ item) mediante `reporter.AuditReporter`. (`cmd/clean.go`, `cmd/docker_cleanup.go
 - **Tests sin IA real**: un `Completer` con guion y servidores HTTP falsos; ningún test
   borra fuera de un temp dir, abre ni notifica nada.
 
+### (j) Evidencia: solo lee el historial y escribe en la carpeta de reportes
+
+`evidence` lee el historial de la escucha y escribe `evidence.html`, `evidence.json` y, si
+hay navegador, `evidence.pdf` en una carpeta nueva dentro de la carpeta de reportes (permisos
+`0700`/`0600`). El único programa externo que lanza es un navegador Chromium local, con
+argumentos fijos (sin shell), sobre el html que acaba de escribir, con perfil temporal que se
+borra y límite de 30 s. El número de serie no se lee salvo con `--include-serial` (y nunca con
+`--share`). `--out` reutiliza la copia segura de `report --out`: carpeta nueva, sin sobrescribir
+y nunca dentro de la carpeta de reportes. `--open` solo abre archivos de esa carpeta.
+
 ### (g) Docker: plan, gate `si` y audit
 
 `internal/docker` separa **planificar** de **aplicar**:

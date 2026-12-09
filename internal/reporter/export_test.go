@@ -5,6 +5,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/arheanja-ops/mac-toolkit/internal/core"
 )
 
 func TestExportReportCopiesTheChosenVariant(t *testing.T) {
@@ -88,5 +90,52 @@ func TestExpandHome(t *testing.T) {
 		if got := ExpandHome(in, "/Users/someone"); got != want {
 			t.Errorf("ExpandHome(%q) = %q, want %q", in, got, want)
 		}
+	}
+}
+
+func TestValidateDestMatchesExportRules(t *testing.T) {
+	reports := t.TempDir()
+	old := core.ReportsDirOverride
+	core.ReportsDirOverride = reports
+	t.Cleanup(func() { core.ReportsDirOverride = old })
+	for name, dest := range map[string]string{"relative": "out", "empty": "", "inside reports": filepath.Join(reports, "x")} {
+		if _, err := ValidateDest(dest); err == nil {
+			t.Errorf("%s must be rejected", name)
+		}
+	}
+	if got, err := ValidateDest(filepath.Join(t.TempDir(), "ok")); err != nil || got == "" {
+		t.Fatalf("a fresh absolute folder is valid: %q %v", got, err)
+	}
+}
+
+func TestOpenFileGuards(t *testing.T) {
+	reports := t.TempDir()
+	old, oldOpen := core.ReportsDirOverride, OpenFn
+	core.ReportsDirOverride = reports
+	var opened []string
+	OpenFn = func(p string) error { opened = append(opened, p); return nil }
+	t.Cleanup(func() { core.ReportsDirOverride, OpenFn = old, oldOpen })
+
+	inside := filepath.Join(reports, "evidence_x", "evidence.pdf")
+	if err := os.MkdirAll(filepath.Dir(inside), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(inside, []byte("x"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	outside := filepath.Join(t.TempDir(), "f.pdf")
+	_ = os.WriteFile(outside, []byte("x"), 0o600)
+
+	if err := OpenFile(outside); err == nil || len(opened) != 0 {
+		t.Fatal("a file outside the reports folder must be refused")
+	}
+	if err := OpenFile("relative.pdf"); err == nil {
+		t.Fatal("a relative path must be refused")
+	}
+	if err := OpenFile(filepath.Join(reports, "evidence_x", "missing.pdf")); err == nil {
+		t.Fatal("a missing file must be refused")
+	}
+	if err := OpenFile(inside); err != nil || len(opened) != 1 || opened[0] != inside {
+		t.Fatalf("inside file must open once: %v %v", err, opened)
 	}
 }
