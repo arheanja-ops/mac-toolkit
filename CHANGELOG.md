@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- `evidence`: informe del estado del equipo a partir del historial de la escucha (hasta 7 días),
+  en html, json y pdf. El veredicto muestra sus reglas y umbrales y no concluye con datos
+  insuficientes. Variante `--share` sin número de serie ni nombres de apps; `--include-serial`,
+  `--lang es|en`, `--out`, `--no-pdf` y `--open`. El PDF usa el navegador Chromium local,
+  sin dependencias nuevas.
+
 ## [1.13.1] - 2026-12-04
 
 Incluye todo lo de la 1.13.0, cuyo release no llegó a publicar binarios (los runners macOS
