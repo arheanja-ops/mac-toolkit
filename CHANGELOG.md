@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- TUI: entrada **Evidence** en REPORTS. `⏎` genera el informe de los últimos 7 días y muestra
+  el veredicto, las reglas con sus umbrales y las rutas guardadas; con datos insuficientes
+  avisa y no concluye. Con el informe generado, `⏎` abre el PDF (o el html) y `e` lo exporta
+  a una carpeta nueva.
+
 ## [1.14.0] - 2026-12-09
 
 ### Added
