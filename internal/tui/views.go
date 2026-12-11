@@ -35,6 +35,7 @@ const (
 	viewSavedReports
 	viewSaveReport
 	viewOpenReport
+	viewEvidence
 	viewAlerts
 	viewHistory
 )
@@ -62,6 +63,7 @@ var viewRunners = map[viewID]func(width int) (string, error){
 	viewSavedReports: runSavedReports,
 	viewSaveReport:   runSaveReport,
 	viewOpenReport:   runOpenReport,
+	viewEvidence:     func(w int) (string, error) { return runEvidence(w, evidenceDays) },
 	viewAlerts:       runActiveAlerts,
 	viewHistory:      runHistory,
 }
@@ -74,7 +76,7 @@ var viewTitles = map[viewID]string{
 	viewProcMem: "PROCESSES · TOP BY MEMORY", viewProcApps: "PROCESSES · BY APP",
 	viewProcSummary: "PROCESSES · SUMMARY", viewBattery: "SYSTEM · BATTERY", viewSystem: "SYSTEM · INFO",
 	viewNetwork: "SYSTEM · NETWORK", viewLastReport: "REPORTS · LAST", viewSavedReports: "REPORTS · SAVED",
-	viewSaveReport: "REPORTS · SAVE", viewOpenReport: "REPORTS · OPEN",
+	viewSaveReport: "REPORTS · SAVE", viewOpenReport: "REPORTS · OPEN", viewEvidence: "REPORTS · EVIDENCE",
 	viewAlerts: "ALERTS · ACTIVE", viewHistory: "ALERTS · HISTORY (24 H)",
 }
 

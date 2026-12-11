@@ -77,6 +77,9 @@ type model struct {
 	// Export form (exportMode): destination folder being typed and variant.
 	exportInput string
 	exportShare bool
+	// exportEvidence makes the form export the last evidence run instead of
+	// the last report (set by 'e' while the Evidence view is open).
+	exportEvidence bool
 
 	// Chat panel (chatMode). The session lives for the whole TUI run.
 	chat      *chat.Session
@@ -266,7 +269,9 @@ func (m model) onKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 	case "o":
 		return m.openShortcut(viewOpenReport)
 	case "e":
-		return m.enterExport(), nil
+		m = m.enterExport()
+		m.exportEvidence = m.openView == viewEvidence
+		return m, nil
 	case "i":
 		return m.enterChat()
 	case "n":
@@ -376,6 +381,9 @@ func (m model) execSelected() (tea.Model, tea.Cmd) {
 	}
 	if it.action.run == nil {
 		return m, nil
+	}
+	if it.action.view == viewEvidence {
+		return m.execEvidenceEnter()
 	}
 	if it.action.view != viewNone {
 		return m.runView(it.action.view)
@@ -588,6 +596,9 @@ func (m model) cleanDetail() string {
 		return padLines(renderCleaning(m.spinner.View(), m.cleanResult))
 	case exportMode:
 		_, rightW, _ := m.paneGeometry()
+		if m.exportEvidence {
+			return padLines(renderEvidenceExportForm(m.exportInput, usableWidth(rightW)))
+		}
 		return padLines(renderExportForm(m.exportInput, m.exportShare, usableWidth(rightW)))
 	case chatMode:
 		_, rightW, bodyH := m.paneGeometry()
