@@ -73,6 +73,7 @@ func buildActions() []actionItem {
 		viewItem("Reports", "Save report", viewSaveReport),
 		viewItem("Reports", "Open report", viewOpenReport),
 		{label: "Export report", group: "Reports", openExport: true},
+		viewItem("Reports", "Evidence", viewEvidence),
 		viewItem("Alerts", "Active alerts", viewAlerts),
 		viewItem("Alerts", "History", viewHistory),
 		{label: "Assistant", group: "Chat", openChat: true},
