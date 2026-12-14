@@ -1,24 +1,25 @@
 # 📍 DÓNDE VAMOS — Punto de retomada
 
-**Última actualización:** 2026-12-08
-**Repo:** `arheanja-ops/mac-toolkit` · rama `main` · último release **v1.13.1**
+**Última actualización:** 2026-12-09
+**Repo:** `arheanja-ops/mac-toolkit` · rama `main` · último release **v1.14.0**
 
 ## ⏭️ Siguiente
 
-**Comando `evidence`:** informe PDF (es/en) del estado del equipo a partir del historial de
-la escucha, para justificar una mejora o un reemplazo.
+Sin trabajo en curso. Candidatos, de menor a mayor esfuerzo:
+- Probar `evidence` con más historial (el informe necesita al menos 2 días y ~2 h de
+  muestras) y ajustar umbrales solo si un caso real da un veredicto claramente erróneo.
+- Escucha como servicio (launchd) para acumular historial sin tener la TUI abierta.
+- Tool MCP de historial y umbrales configurables.
+- Homebrew tap con binario notarizado, app de barra de menú.
 
-Decidido:
-- Veredicto con reglas visibles: cada conclusión muestra el dato y el umbral; sin datos
-  suficientes no concluye.
-- PDF desde HTML autocontenido con un navegador Chromium en modo headless; sin navegador,
-  queda el HTML listo para imprimir.
+## ✅ Resuelto en v1.14.0 "evidence"
 
-Pendiente: escribir y aprobar el diseño (periodo, cobertura de datos, variante `--share`,
-umbrales alineados con las alertas) antes de programar.
-
-Otras ideas: escucha como servicio (launchd), Homebrew tap con binario notarizado, app de
-barra de menú, tool MCP de historial y umbrales configurables.
+- `evidence`: informe html, json y pdf (es/en) del estado del equipo a partir del historial
+  de la escucha (hasta 7 días). Veredicto con reglas y umbrales visibles; sin datos
+  suficientes (menos de 2 días o 480 muestras) no concluye.
+- PDF con Chrome, Edge, Brave o Chromium en modo headless; sin navegador queda el html.
+  `--share` sin serie ni nombres de apps; `--include-serial` opcional; `--out`, `--open`.
+- Spec: `docs/specs/2026-12-09-evidence.md`.
 
 ## ✅ Resuelto en v1.13.1 "chat pulido y CI en Linux"
 
@@ -166,6 +167,8 @@ usuario lo note. Debe diseñarse en su propia spec antes de escribir código:
 | v1.7.2 | 2026-11-23 | Gates de seguridad: Docker cleanup (plan + "si" + audit) y MCP destructivo (opt-in + `confirm_plan` + audit) |
 | v1.8.0 | 2026-11-23 | Vistas Memory y CPU (`m`/`u`/`r`), memoria usada como Monitor de Actividad, insights nuevos en `doctor` |
 | v1.9.0 | 2026-11-25 | Menú por categorías, vistas de Processes y Reports, reportes en carpeta fija, CPU% liviano |
+| v1.10.0–1.13.1 | 2026-11/12 | Report v2, modo escucha, exportar reportes, chat con IA, CI en Linux |
+| v1.14.0 | 2026-12-09 | `evidence`: informe html/json/pdf con veredicto de reglas visibles |
 
 ## 🔒 Seguridad (ver docs/SAFETY.md)
 
