@@ -22,6 +22,7 @@ func (m model) enterExport() model {
 	m.mode = exportMode
 	m.exportInput = reporter.DefaultExportDir
 	m.exportShare = false
+	m.exportEvidence = false
 	return m
 }
 
@@ -40,6 +41,9 @@ func (m model) onExportKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 		}
 		dest, share := m.exportInput, m.exportShare
 		m.mode = normalMode
+		if m.exportEvidence {
+			return m.launch(func(width int) (string, error) { return runExportEvidence(width, dest) })
+		}
 		m.openView = viewNone
 		return m.launch(func(width int) (string, error) { return runExportReport(width, dest, share) })
 	case tea.KeyBackspace:

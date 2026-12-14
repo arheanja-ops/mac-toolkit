@@ -210,11 +210,3 @@ func TestEvidenceOpenPrefersPDF(t *testing.T) {
 		t.Fatalf("without a PDF it opens the html: %v", e.opened)
 	}
 }
-
-func TestLangFromEnv(t *testing.T) {
-	for in, want := range map[string]string{"es_CO.UTF-8": "es", "es": "es", "en_US.UTF-8": "en", "": "en", "C": "en", "POSIX": "en", "fr_FR.UTF-8": "en"} {
-		if got := langFromEnv(in); got != want {
-			t.Errorf("langFromEnv(%q) = %q, want %q", in, got, want)
-		}
-	}
-}

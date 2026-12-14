@@ -118,7 +118,7 @@ Menú (`internal/tui/actions.go`):
 | CPU | Overview · Load · Top apps · Thermal |
 | PROCESSES | Top by CPU · Top by memory · By app · Summary |
 | SYSTEM | Battery · System info · Network |
-| REPORTS | Last report · Saved reports · Save report · Open report · Export report |
+| REPORTS | Last report · Saved reports · Save report · Open report · Export report · Evidence |
 | ALERTS | Active alerts · History |
 | CHAT | Assistant (chat con IA) |
 | SESSION | Quit / Salir |
@@ -138,7 +138,7 @@ Menú (`internal/tui/actions.go`):
 | `m` | Memory (RAM, presión, swap, top apps; solo lectura) |
 | `u` | CPU (user/sys/idle, load por núcleo, top apps) |
 | `o` | Open report: abre el html del último reporte en el navegador |
-| `e` | Export report: copia el último reporte a una carpeta (por defecto `~/Downloads`; `Tab` completo/share) |
+| `e` | Export report: copia el último reporte a una carpeta (por defecto `~/Downloads`; `Tab` completo/share). Dentro de Evidence exporta el informe de evidencia |
 | `i` | Chat con IA (CHAT → Assistant); `Esc` vuelve al menú sin perder la conversación |
 | `n` | Notificaciones del modo escucha on/off |
 | `w` | Pausar/reanudar el modo escucha |

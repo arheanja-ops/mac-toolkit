@@ -5,7 +5,6 @@ import (
 	"io"
 	"os"
 	"path/filepath"
-	"strings"
 	"time"
 
 	"github.com/arheanja-ops/mac-toolkit/internal/ai"
@@ -46,7 +45,7 @@ var evidenceCmd = &cobra.Command{
 	RunE: func(cmd *cobra.Command, args []string) error {
 		o := evidenceFlags
 		if !cmd.Flags().Changed("lang") {
-			o.Lang = langFromEnv(os.Getenv("LANG"))
+			o.Lang = evidence.LangFromEnv(os.Getenv("LANG"))
 		}
 		return runEvidence(o, cmd.OutOrStdout())
 	},
@@ -62,14 +61,6 @@ func init() {
 	f.BoolVar(&evidenceFlags.NoPDF, "no-pdf", false, "do not make the PDF (HTML and JSON only)")
 	f.BoolVar(&evidenceFlags.Open, "open", false, "open the PDF (or the HTML) when done")
 	rootCmd.AddCommand(evidenceCmd)
-}
-
-// langFromEnv maps $LANG to a report language: es_* → es, anything else → en.
-func langFromEnv(lang string) string {
-	if strings.HasPrefix(strings.ToLower(lang), "es") {
-		return "es"
-	}
-	return "en"
 }
 
 func runEvidence(o evidenceOpts, out io.Writer) error {

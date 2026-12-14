@@ -153,6 +153,7 @@ Makefile, build verification, final cleanup.
 - [x] **9.6f** (v1.13.0) Chat con IA: `chat` y panel CHAT (`i`), herramientas de lectura, acciones con gate `si` y plan calculado por el código, Ollama/Groq con redacción; README con SVG animados. Spec `docs/specs/2026-11-26-ai-chat.md`
 - [x] **9.6g** (v1.13.1) Chat: atajos (`/memoria`, `/reporte`, `/ayuda`…), respuestas ordenadas en TUI y terminal, límite de Groq claro y menos tokens por turno. CI y release en Linux con compilación cruzada; pruebas macOS semanales (`macos.yml`)
 - [x] **9.6h** (v1.14.0) `evidence`: informe html/json/pdf del estado del equipo con veredicto de reglas visibles, variante `--share`, serie opcional y `--out`. Spec `docs/specs/2026-12-09-evidence.md`
+- [x] **9.6i** (Unreleased) TUI: entrada Evidence en REPORTS (⏎ genera y abre PDF/html, `e` exporta); `LangFromEnv` compartido con el comando
 - [ ] **9.7** TUI-2.1: limpiar items `warn`/`danger` desde la TUI con confirmación por item (no implementado)
 - [ ] **9.8** Acciones Docker desde la TUI (no implementado)
 
