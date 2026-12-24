@@ -2,8 +2,8 @@ package analyzer
 
 import (
 	"fmt"
-	"io/fs"
 	"github.com/arheanja-ops/mac-toolkit/internal/core"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"strings"
@@ -13,7 +13,7 @@ type DownloadsAnalyzer struct{}
 
 func init() { Register(&DownloadsAnalyzer{}) }
 
-func (d *DownloadsAnalyzer) Domain() string      { return "downloads" }
+func (d *DownloadsAnalyzer) Domain() string       { return "downloads" }
 func (d *DownloadsAnalyzer) Risk() core.RiskLevel { return core.RiskWarn }
 
 var archiveExts = map[string]bool{

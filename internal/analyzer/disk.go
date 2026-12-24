@@ -12,7 +12,7 @@ type DiskAnalyzer struct{}
 
 func init() { Register(&DiskAnalyzer{}) }
 
-func (d *DiskAnalyzer) Domain() string      { return "disk" }
+func (d *DiskAnalyzer) Domain() string       { return "disk" }
 func (d *DiskAnalyzer) Risk() core.RiskLevel { return core.RiskSafe }
 
 func (d *DiskAnalyzer) Analyze() (core.AnalysisResult, error) {
