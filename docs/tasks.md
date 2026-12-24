@@ -207,6 +207,7 @@ Makefile, build verification, final cleanup.
 
 - [x] **14.1** `gofmt -l` marca `internal/analyzer/*`, `internal/docker/ops.go` e `internal/tui/helpers_test.go`: PR de formato puro
 - [x] **14.2** Versión del servidor MCP: `cmd/mcp.go` anuncia `Version: "1.0.0"` fija en `mcp.Implementation` (no sigue la versión del binario)
+- [ ] **14.3** (enero 2027) `make update`: instalar la última release con el bloque del README (descarga con `gh`, checksum, respaldo `.prev`), sin dependencias nuevas. Un subcomando `mac-toolkit update` necesitaría un spec aparte
 
 ---
 
