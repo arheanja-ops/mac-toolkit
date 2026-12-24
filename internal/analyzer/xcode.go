@@ -10,7 +10,7 @@ type XcodeAnalyzer struct{}
 
 func init() { Register(&XcodeAnalyzer{}) }
 
-func (x *XcodeAnalyzer) Domain() string      { return "xcode" }
+func (x *XcodeAnalyzer) Domain() string       { return "xcode" }
 func (x *XcodeAnalyzer) Risk() core.RiskLevel { return core.RiskSafe }
 
 func (x *XcodeAnalyzer) Analyze() (core.AnalysisResult, error) {

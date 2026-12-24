@@ -2,8 +2,8 @@ package analyzer
 
 import (
 	"fmt"
-	"io/fs"
 	"github.com/arheanja-ops/mac-toolkit/internal/core"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"strings"
@@ -14,7 +14,7 @@ type LogsAnalyzer struct{}
 
 func init() { Register(&LogsAnalyzer{}) }
 
-func (l *LogsAnalyzer) Domain() string      { return "logs" }
+func (l *LogsAnalyzer) Domain() string       { return "logs" }
 func (l *LogsAnalyzer) Risk() core.RiskLevel { return core.RiskSafe }
 
 func (l *LogsAnalyzer) Analyze() (core.AnalysisResult, error) {

@@ -10,7 +10,7 @@ type AppSupportAnalyzer struct{}
 
 func init() { Register(&AppSupportAnalyzer{}) }
 
-func (a *AppSupportAnalyzer) Domain() string      { return "appsupport" }
+func (a *AppSupportAnalyzer) Domain() string       { return "appsupport" }
 func (a *AppSupportAnalyzer) Risk() core.RiskLevel { return core.RiskWarn }
 
 func (a *AppSupportAnalyzer) Analyze() (core.AnalysisResult, error) {

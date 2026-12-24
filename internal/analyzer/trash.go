@@ -10,7 +10,7 @@ type TrashAnalyzer struct{}
 
 func init() { Register(&TrashAnalyzer{}) }
 
-func (t *TrashAnalyzer) Domain() string      { return "trash" }
+func (t *TrashAnalyzer) Domain() string       { return "trash" }
 func (t *TrashAnalyzer) Risk() core.RiskLevel { return core.RiskWarn }
 
 func (t *TrashAnalyzer) Analyze() (core.AnalysisResult, error) {

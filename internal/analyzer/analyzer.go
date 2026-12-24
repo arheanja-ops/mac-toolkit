@@ -1,8 +1,8 @@
 package analyzer
 
 import (
-	"io/fs"
 	"github.com/arheanja-ops/mac-toolkit/internal/core"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"time"

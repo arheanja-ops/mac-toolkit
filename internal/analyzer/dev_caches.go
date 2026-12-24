@@ -10,7 +10,7 @@ type DevCachesAnalyzer struct{}
 
 func init() { Register(&DevCachesAnalyzer{}) }
 
-func (d *DevCachesAnalyzer) Domain() string      { return "dev_caches" }
+func (d *DevCachesAnalyzer) Domain() string       { return "dev_caches" }
 func (d *DevCachesAnalyzer) Risk() core.RiskLevel { return core.RiskSafe }
 
 func (d *DevCachesAnalyzer) Analyze() (core.AnalysisResult, error) {

@@ -238,8 +238,8 @@ func inspectWith(r Runner, name string) (ContainerInfo, error) {
 	}
 
 	var inspects []struct {
-		Name   string `json:"Name"`
-		State  struct {
+		Name  string `json:"Name"`
+		State struct {
 			Status string `json:"Status"`
 		} `json:"State"`
 		Config struct {

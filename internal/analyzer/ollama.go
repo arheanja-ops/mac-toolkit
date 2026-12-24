@@ -2,8 +2,8 @@ package analyzer
 
 import (
 	"fmt"
-	"io/fs"
 	"github.com/arheanja-ops/mac-toolkit/internal/core"
+	"io/fs"
 	"os"
 	"path/filepath"
 )
@@ -12,7 +12,7 @@ type OllamaAnalyzer struct{}
 
 func init() { Register(&OllamaAnalyzer{}) }
 
-func (o *OllamaAnalyzer) Domain() string      { return "ollama" }
+func (o *OllamaAnalyzer) Domain() string       { return "ollama" }
 func (o *OllamaAnalyzer) Risk() core.RiskLevel { return core.RiskDanger }
 
 func (o *OllamaAnalyzer) Analyze() (core.AnalysisResult, error) {

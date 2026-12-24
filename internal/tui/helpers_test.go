@@ -13,6 +13,6 @@ type fakeMonitor struct {
 	err  error
 }
 
-func (f fakeMonitor) Name() string                     { return f.name }
+func (f fakeMonitor) Name() string                      { return f.name }
 func (f fakeMonitor) Snapshot() (map[string]any, error) { return f.data, f.err }
 func (f fakeMonitor) Display() error                    { return f.err }

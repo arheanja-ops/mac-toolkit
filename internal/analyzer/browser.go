@@ -10,7 +10,7 @@ type BrowserAnalyzer struct{}
 
 func init() { Register(&BrowserAnalyzer{}) }
 
-func (b *BrowserAnalyzer) Domain() string      { return "browser" }
+func (b *BrowserAnalyzer) Domain() string       { return "browser" }
 func (b *BrowserAnalyzer) Risk() core.RiskLevel { return core.RiskSafe }
 
 func (b *BrowserAnalyzer) Analyze() (core.AnalysisResult, error) {
