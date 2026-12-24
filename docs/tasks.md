@@ -206,7 +206,7 @@ Makefile, build verification, final cleanup.
 ## Phase 14: Higiene pendiente
 
 - [x] **14.1** `gofmt -l` marca `internal/analyzer/*`, `internal/docker/ops.go` e `internal/tui/helpers_test.go`: PR de formato puro
-- [ ] **14.2** Versión del servidor MCP: `cmd/mcp.go` anuncia `Version: "1.0.0"` fija en `mcp.Implementation` (no sigue la versión del binario)
+- [x] **14.2** Versión del servidor MCP: `cmd/mcp.go` anuncia `Version: "1.0.0"` fija en `mcp.Implementation` (no sigue la versión del binario)
 
 ---
 
