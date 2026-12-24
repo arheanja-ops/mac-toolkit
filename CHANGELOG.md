@@ -13,6 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   avisa y no concluye. Con el informe generado, `⏎` abre el PDF (o el html) y `e` lo exporta
   a una carpeta nueva.
 
+### Fixed
+- Servidor MCP: anuncia la versión del binario en lugar de `1.0.0` fija.
+
 ## [1.14.0] - 2026-12-09
 
 ### Added

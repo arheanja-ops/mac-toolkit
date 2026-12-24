@@ -13,6 +13,7 @@ import (
 	"github.com/arheanja-ops/mac-toolkit/internal/core"
 	"github.com/arheanja-ops/mac-toolkit/internal/docker"
 	"github.com/arheanja-ops/mac-toolkit/internal/monitor"
+	"github.com/arheanja-ops/mac-toolkit/internal/reporter"
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 	"github.com/spf13/cobra"
@@ -35,11 +36,13 @@ func init() {
 // MCP Server
 // ---------------------------------------------------------------------------
 
+// mcpImplementation announces the server with the binary's own version.
+func mcpImplementation() *mcp.Implementation {
+	return &mcp.Implementation{Name: "mac-toolkit", Version: reporter.ToolVersion}
+}
+
 func runMCPServer() {
-	server := mcp.NewServer(&mcp.Implementation{
-		Name:    "mac-toolkit",
-		Version: "1.0.0",
-	}, nil)
+	server := mcp.NewServer(mcpImplementation(), nil)
 
 	// Register all tools
 	mcp.AddTool(server, &mcp.Tool{
