@@ -1,11 +1,13 @@
 # 📍 DÓNDE VAMOS — Punto de retomada
 
 **Última actualización:** 2026-12-09
-**Repo:** `arheanja-ops/mac-toolkit` · rama `main` · último release **v1.14.0** (v1.15.0 preparada, sin tag)
+**Repo:** `arheanja-ops/mac-toolkit` · rama `main` · último release **v1.15.0**
 
 ## ⏭️ Siguiente
 
 Sin trabajo en curso. Candidatos, de menor a mayor esfuerzo:
+- **Enero 2027:** `make update` (tarea 14.3 de `docs/tasks.md`): actualizar el binario instalado
+  desde la última release, con checksum y respaldo.
 - Probar `evidence` con más historial (el informe necesita al menos 2 días y ~2 h de
   muestras) y ajustar umbrales solo si un caso real da un veredicto claramente erróneo.
 - Escucha como servicio (launchd) para acumular historial sin tener la TUI abierta.
