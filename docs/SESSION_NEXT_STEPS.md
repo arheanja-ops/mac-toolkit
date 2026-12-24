@@ -1,7 +1,7 @@
 # 📍 DÓNDE VAMOS — Punto de retomada
 
 **Última actualización:** 2026-12-09
-**Repo:** `arheanja-ops/mac-toolkit` · rama `main` · último release **v1.14.0**
+**Repo:** `arheanja-ops/mac-toolkit` · rama `main` · último release **v1.14.0** (v1.15.0 preparada, sin tag)
 
 ## ⏭️ Siguiente
 
@@ -169,6 +169,7 @@ usuario lo note. Debe diseñarse en su propia spec antes de escribir código:
 | v1.9.0 | 2026-11-25 | Menú por categorías, vistas de Processes y Reports, reportes en carpeta fija, CPU% liviano |
 | v1.10.0–1.13.1 | 2026-11/12 | Report v2, modo escucha, exportar reportes, chat con IA, CI en Linux |
 | v1.14.0 | 2026-12-09 | `evidence`: informe html/json/pdf con veredicto de reglas visibles |
+| v1.15.0 | 2026-12-24 | TUI: entrada Evidence en REPORTS; MCP anuncia la versión del binario; `gofmt` del repo |
 
 ## 🔒 Seguridad (ver docs/SAFETY.md)
 

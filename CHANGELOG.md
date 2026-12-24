@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.15.0] - 2026-12-24
+
 ### Added
 - TUI: entrada **Evidence** en REPORTS. `⏎` genera el informe de los últimos 7 días y muestra
   el veredicto, las reglas con sus umbrales y las rutas guardadas; con datos insuficientes
@@ -424,7 +426,8 @@ de GitHub no tenían capacidad).
 - Active network interface shown in the `network` monitor output.
 - Implementation & execution guide (`docs/GUIA_IMPLEMENTACION_Y_EJECUCION.md`).
 
-[Unreleased]: https://github.com/arheanja-ops/mac-toolkit/compare/v1.7.1...HEAD
+[Unreleased]: https://github.com/arheanja-ops/mac-toolkit/compare/v1.15.0...HEAD
+[1.15.0]: https://github.com/arheanja-ops/mac-toolkit/compare/v1.14.0...v1.15.0
 [1.7.1]: https://github.com/arheanja-ops/mac-toolkit/compare/v1.7.0...v1.7.1
 [1.7.0]: https://github.com/arheanja-ops/mac-toolkit/compare/v1.6.1...v1.7.0
 [1.6.1]: https://github.com/arheanja-ops/mac-toolkit/compare/v1.6.0...v1.6.1
